@@ -112,8 +112,24 @@ export const AdminDashboard: React.FC = () => {
   const [pSpecPowerSource, setPSpecPowerSource] = useState('');
   const [pCustomSpecs, setPCustomSpecs] = useState<{ key: string; value: string }[]>([]);
 
-  // Variants
+  // Variants & Frame Size Manager
   const [pVariants, setPVariants] = useState<ProductItem['variants']>([]);
+  const [newVarName, setNewVarName] = useState('');
+  const [newVarSku, setNewVarSku] = useState('');
+  const [newVarPrice, setNewVarPrice] = useState('');
+  const [newVarDiscountPrice, setNewVarDiscountPrice] = useState('');
+  const [newVarStock, setNewVarStock] = useState('10');
+  const [previewSelectedVariantId, setPreviewSelectedVariantId] = useState<string>('');
+
+  const STANDARD_FRAME_SIZES: { name: string; defaultPrice: number }[] = [
+    { name: '8×10 Inch', defaultPrice: 399 },
+    { name: '10×12 Inch', defaultPrice: 549 },
+    { name: '12×8 Inch', defaultPrice: 549 },
+    { name: '12×18 Inch', defaultPrice: 899 },
+    { name: '16×20 Inch', defaultPrice: 1299 },
+    { name: '20×24 Inch', defaultPrice: 1799 },
+    { name: '24×36 Inch', defaultPrice: 2699 }
+  ];
 
   // Customization
   const [pCustPhotoRequired, setPCustPhotoRequired] = useState<boolean>(false);
@@ -626,7 +642,12 @@ export const AdminDashboard: React.FC = () => {
       setPDrawerTab('basic');
       return false;
     }
-    if (pPrice === undefined || pPrice === null || Number(pPrice) <= 0) {
+    const activeVariantPrices = (pVariants || [])
+      .filter((v) => v.status === 'Active' && Number(v.price) > 0)
+      .map((v) => Number(v.discountPrice && v.discountPrice > 0 && v.discountPrice < v.price ? v.discountPrice : v.price));
+    const hasValidVariantPricing = activeVariantPrices.length > 0;
+
+    if ((pPrice === undefined || pPrice === null || Number(pPrice) <= 0) && !hasValidVariantPricing) {
       alert('Error: Selling Price is required and must be greater than zero. We have switched to the Pricing & Inventory tab.');
       setPDrawerTab('pricing');
       return false;
@@ -651,15 +672,22 @@ export const AdminDashboard: React.FC = () => {
     try {
       const prodId = editingProduct ? editingProduct.id : `prod_${Math.floor(Math.random() * 100000)}`;
       const defaultImg = pImages && pImages.length > 0 ? pImages[0] : '';
-      
-      const calcDiscountPercent = Number(pPrice) > 0 ? Math.round((Number(pDiscountPrice) / Number(pPrice)) * 100) : 0;
-      const calcFinalPrice = Number(pPrice) - Number(pDiscountPrice);
+
+      const activeVariantPrices = (pVariants || [])
+        .filter((v) => v.status === 'Active' && Number(v.price) > 0)
+        .map((v) => Number(v.discountPrice && v.discountPrice > 0 && v.discountPrice < v.price ? v.discountPrice : v.price));
+      const effectiveBasePrice = Number(pPrice) > 0
+        ? Number(pPrice)
+        : (activeVariantPrices.length > 0 ? Math.min(...activeVariantPrices) : 0);
+
+      const calcDiscountPercent = effectiveBasePrice > 0 ? Math.round((Number(pDiscountPrice) / effectiveBasePrice) * 100) : 0;
+      const calcFinalPrice = effectiveBasePrice - Number(pDiscountPrice);
 
       const prodData: ProductItem = {
         id: prodId,
         title: pTitle,
         category: pCategory,
-        price: Number(pPrice),
+        price: effectiveBasePrice,
         discountPrice: pDiscountPrice ? Number(pDiscountPrice) : undefined,
         image: pImage || defaultImg,
         images: pImages.length > 0 ? pImages : [pImage || defaultImg],
@@ -802,6 +830,12 @@ export const AdminDashboard: React.FC = () => {
     setPSpecPowerSource('');
     setPCustomSpecs([]);
     setPVariants([]);
+    setNewVarName('');
+    setNewVarSku('');
+    setNewVarPrice('');
+    setNewVarDiscountPrice('');
+    setNewVarStock('10');
+    setPreviewSelectedVariantId('');
 
     setPCustPhotoRequired(false);
     setPCustNamePrinting(false);
@@ -874,6 +908,12 @@ export const AdminDashboard: React.FC = () => {
 
     // Variants
     setPVariants(p.variants || []);
+    setNewVarName('');
+    setNewVarSku('');
+    setNewVarPrice('');
+    setNewVarDiscountPrice('');
+    setNewVarStock('10');
+    setPreviewSelectedVariantId(p.variants?.[0]?.id || '');
 
     // Customization
     setPCustPhotoRequired(p.customization?.customerPhotoRequired || false);
@@ -1369,6 +1409,12 @@ export const AdminDashboard: React.FC = () => {
 
     // Variants
     setPVariants(p.variants || []);
+    setNewVarName('');
+    setNewVarSku('');
+    setNewVarPrice('');
+    setNewVarDiscountPrice('');
+    setNewVarStock('10');
+    setPreviewSelectedVariantId(p.variants?.[0]?.id || '');
 
     // Customization
     setPCustPhotoRequired(p.customization?.customerPhotoRequired || false);
@@ -2470,12 +2516,34 @@ export const AdminDashboard: React.FC = () => {
                                 <div className="flex justify-between items-baseline pt-1">
                                   <div className="space-y-0.5">
                                     <span className="text-[10px] text-slate-500 uppercase font-mono tracking-wider">Store Price</span>
-                                    <div className="flex items-center gap-1.5">
-                                      <span className="text-sm text-white font-extrabold font-mono">₹{displayFinalPrice.toLocaleString('en-IN')}</span>
-                                      {p.discountPrice && p.discountPrice > 0 && (
-                                        <span className="text-slate-500 line-through text-xxs">₹{p.price}</span>
-                                      )}
-                                    </div>
+                                    {(() => {
+                                      const activeVars = (p.variants || []).filter(v => v.status === 'Active');
+                                      if (activeVars.length > 0) {
+                                        const varPrices = activeVars.map(v => v.discountPrice && v.discountPrice > 0 ? v.discountPrice : v.price);
+                                        const minV = Math.min(...varPrices);
+                                        const maxV = Math.max(...varPrices);
+                                        return (
+                                          <div>
+                                            <span className="text-sm text-amber-400 font-extrabold font-mono">
+                                              {minV !== maxV
+                                                ? `₹${minV.toLocaleString('en-IN')} - ₹${maxV.toLocaleString('en-IN')}`
+                                                : `₹${minV.toLocaleString('en-IN')}`}
+                                            </span>
+                                            <span className="block text-[10px] text-slate-400 font-mono">
+                                              {activeVars.length} Sizes Configured
+                                            </span>
+                                          </div>
+                                        );
+                                      }
+                                      return (
+                                        <div className="flex items-center gap-1.5">
+                                          <span className="text-sm text-white font-extrabold font-mono">₹{displayFinalPrice.toLocaleString('en-IN')}</span>
+                                          {p.discountPrice && p.discountPrice > 0 && (
+                                            <span className="text-slate-500 line-through text-xxs">₹{p.price}</span>
+                                          )}
+                                        </div>
+                                      );
+                                    })()}
                                   </div>
                                   
                                   <div className="text-right">
@@ -2673,8 +2741,12 @@ export const AdminDashboard: React.FC = () => {
                           <td className="py-3.5 text-slate-300">
                             <ul className="list-disc pl-3 text-xxs space-y-0.5 text-slate-400">
                               {ord.items.map((it, k) => (
-                                <li key={k} className="line-clamp-1">
-                                  {it.productTitle}{it.variantName ? ` (${it.variantName})` : ''} (x{it.quantity})
+                                <li key={k} className="line-clamp-2">
+                                  <span className="text-slate-200 font-medium">{it.productTitle}</span>
+                                  {it.variantName && (
+                                    <span className="text-amber-400 font-mono"> — Size: {it.variantName}</span>
+                                  )}
+                                  <span> • ₹{Number(it.price || 0).toLocaleString('en-IN')} (x{it.quantity})</span>
                                 </li>
                               ))}
                             </ul>
@@ -3279,7 +3351,7 @@ export const AdminDashboard: React.FC = () => {
                 { id: 'basic', label: '1. Basic Info & Media' },
                 { id: 'pricing', label: '2. Pricing & Inventory' },
                 { id: 'customization', label: '3. Personalization & Printing' },
-                { id: 'variants', label: '4. Product Variants' },
+                { id: 'variants', label: '4. Frame Sizes & Variants' },
                 { id: 'delivery', label: '5. Fulfillment & Logistics' },
                 { id: 'seo', label: '6. SEO & Metadata' },
                 { id: 'preview', label: '👁 Live Card Preview' },
@@ -3604,6 +3676,28 @@ export const AdminDashboard: React.FC = () => {
                         </span>
                       </div>
                     </div>
+
+                    {(pCategory === 'Photo Frame' || pCategory === 'LED Frame' || pCategory === 'Canvas' || (pVariants && pVariants.length > 0)) && (
+                      <div className="p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                          <p className="text-xxs font-bold text-amber-400 uppercase font-mono">
+                            Frame Sizes &amp; Dynamic Pricing
+                          </p>
+                          <p className="text-[11px] text-slate-300 mt-0.5">
+                            {pVariants && pVariants.length > 0
+                              ? `${pVariants.filter(v => v.status === 'Active').length} size option(s) active. Customer price updates automatically when size changes.`
+                              : 'Set different prices for 8×10, 10×12, 12×8, 12×18, 16×20, 20×24, 24×36 Inch frame sizes.'}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setPDrawerTab('variants')}
+                          className="px-3 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold rounded-lg text-[10px] uppercase font-mono tracking-wider shrink-0 transition-colors"
+                        >
+                          Manage Sizes &amp; Prices →
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-4 bg-slate-950/30 p-5 rounded-2xl border border-slate-850/80">
@@ -3779,133 +3873,282 @@ export const AdminDashboard: React.FC = () => {
                 </div>
               )}
 
-              {/* TAB 4: VARIANTS */}
+              {/* TAB 4: FRAME SIZES & VARIANTS */}
               {pDrawerTab === 'variants' && (
                 <div className="space-y-6 animate-fade-in bg-slate-950/30 p-6 rounded-2xl border border-slate-850">
-                  <div className="flex justify-between items-start border-b border-slate-850 pb-3">
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-850 pb-3">
                     <div>
-                      <h4 className="font-bold text-white text-xs uppercase tracking-wider text-amber-500">👥 Product Variants Registry</h4>
-                      <p className="text-xxs text-slate-500">Configure unlimited variants of this product. Each variant has its own custom SKU, Price, Stock, and active status.</p>
+                      <h4 className="font-bold text-white text-xs uppercase tracking-wider text-amber-500">🖼 Frame Sizes &amp; Dynamic Pricing Registry</h4>
+                      <p className="text-xxs text-slate-400 mt-0.5">
+                        Configure Frame Sizes with separate prices. Selecting a size in the Store automatically updates the product&apos;s main price, cart, checkout, and invoice.
+                      </p>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const existing = pVariants || [];
+                        const existingLower = new Set(existing.map((v) => v.name.trim().toLowerCase()));
+                        const additions = STANDARD_FRAME_SIZES
+                          .filter((sz) => !existingLower.has(sz.name.toLowerCase()))
+                          .map((sz, idx) => ({
+                            id: `var_${Date.now()}_${idx}`,
+                            name: sz.name,
+                            sku: `SKU-${sz.name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`,
+                            price: sz.defaultPrice,
+                            stock: Math.max(1, Number(pStock) || 10),
+                            image: pImage || '',
+                            status: 'Active' as const
+                          }));
+                        if (additions.length === 0) {
+                          alert('All standard frame sizes are already listed below. You can edit their prices directly in the table.');
+                          return;
+                        }
+                        setPVariants([...existing, ...additions]);
+                      }}
+                      className="px-3 py-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 rounded-xl text-[10px] font-bold font-mono uppercase tracking-wider shrink-0 transition-colors"
+                    >
+                      + Load Standard Frame Sizes
+                    </button>
                   </div>
 
-                  {/* Add Variant Form Row */}
+                  {/* Add Size / Variant Form Row */}
                   <div className="bg-slate-950 p-4 rounded-xl border border-slate-850/60 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xxs font-bold text-slate-300 font-mono block">Add New Size / Custom Variant</span>
+                      <span className="text-xxs font-bold text-slate-300 font-mono block">Add Size / Custom Variant</span>
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-[10px] text-slate-500 font-mono">Quick Sizes:</span>
-                        {['6x8 inch', '8x10 inch', '10x12 inch', '12x18 inch', '16x20 inch', '20x24 inch', '20x30 inch'].map((sz) => (
-                          <button
-                            key={sz}
-                            type="button"
-                            onClick={() => {
-                              const nameEl = document.getElementById('var_name') as HTMLInputElement;
-                              if (nameEl) nameEl.value = sz;
-                            }}
-                            className="px-2 py-0.5 bg-slate-900 hover:bg-slate-800 text-amber-400 hover:text-amber-300 rounded border border-slate-800 text-[10px] font-mono transition-colors"
-                          >
-                            {sz}
-                          </button>
-                        ))}
+                        {STANDARD_FRAME_SIZES.map((sz) => {
+                          const alreadyAdded = (pVariants || []).some(
+                            (v) => v.name.trim().toLowerCase() === sz.name.toLowerCase()
+                          );
+                          return (
+                            <button
+                              key={sz.name}
+                              type="button"
+                              onClick={() => {
+                                setNewVarName(sz.name);
+                                if (!newVarPrice) setNewVarPrice(String(sz.defaultPrice));
+                              }}
+                              className={`px-2 py-0.5 rounded border text-[10px] font-mono transition-colors ${
+                                alreadyAdded
+                                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                                  : 'bg-slate-900 hover:bg-slate-800 text-amber-400 hover:text-amber-300 border-slate-800'
+                              }`}
+                            >
+                              {sz.name}{alreadyAdded ? ' ✓' : ''}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    <div className="grid grid-cols-2 md:grid-cols-6 gap-2.5">
                       <input 
                         type="text" 
-                        id="var_name" 
-                        placeholder="Variant (e.g. Size: 8x10)" 
-                        className="bg-slate-900 border border-slate-800 text-xxs p-2 rounded outline-none text-slate-100" 
+                        value={newVarName}
+                        onChange={(e) => setNewVarName(e.target.value)}
+                        placeholder="Size (e.g. 12×18 Inch)" 
+                        className="bg-slate-900 border border-slate-800 text-xxs p-2 rounded outline-none text-slate-100 focus:border-amber-400/50" 
                       />
                       <input 
                         type="text" 
-                        id="var_sku" 
-                        placeholder="Variant SKU (Optional)" 
-                        className="bg-slate-900 border border-slate-800 text-xxs p-2 rounded outline-none text-slate-100" 
+                        value={newVarSku}
+                        onChange={(e) => setNewVarSku(e.target.value)}
+                        placeholder="SKU (Optional)" 
+                        className="bg-slate-900 border border-slate-800 text-xxs p-2 rounded outline-none text-slate-100 focus:border-amber-400/50" 
                       />
                       <input 
                         type="number" 
-                        id="var_price" 
-                        placeholder="Price (INR) e.g. 500" 
-                        className="bg-slate-900 border border-slate-800 text-xxs p-2 rounded outline-none text-slate-100" 
+                        min="1"
+                        value={newVarPrice}
+                        onChange={(e) => setNewVarPrice(e.target.value)}
+                        placeholder="Price (₹) *" 
+                        className="bg-slate-900 border border-slate-800 text-xxs p-2 rounded outline-none text-slate-100 focus:border-amber-400/50" 
                       />
                       <input 
                         type="number" 
-                        id="var_stock" 
-                        placeholder="Stock qty e.g. 10" 
-                        className="bg-slate-900 border border-slate-800 text-xxs p-2 rounded outline-none text-slate-100" 
+                        min="0"
+                        value={newVarDiscountPrice}
+                        onChange={(e) => setNewVarDiscountPrice(e.target.value)}
+                        placeholder="Offer Price (Opt. ₹)" 
+                        className="bg-slate-900 border border-slate-800 text-xxs p-2 rounded outline-none text-slate-100 focus:border-amber-400/50" 
+                      />
+                      <input 
+                        type="number" 
+                        min="0"
+                        value={newVarStock}
+                        onChange={(e) => setNewVarStock(e.target.value)}
+                        placeholder="Stock qty" 
+                        className="bg-slate-900 border border-slate-800 text-xxs p-2 rounded outline-none text-slate-100 focus:border-amber-400/50" 
                       />
                       <button
                         type="button"
                         onClick={() => {
-                          const nameEl = document.getElementById('var_name') as HTMLInputElement;
-                          const skuEl = document.getElementById('var_sku') as HTMLInputElement;
-                          const priceEl = document.getElementById('var_price') as HTMLInputElement;
-                          const stockEl = document.getElementById('var_stock') as HTMLInputElement;
+                          const trimmedName = newVarName.trim();
+                          const parsedPrice = Number(newVarPrice);
+                          const parsedOffer = newVarDiscountPrice ? Number(newVarDiscountPrice) : 0;
+                          const parsedStock = newVarStock === '' ? 10 : Math.max(0, Number(newVarStock));
 
-                          if (!nameEl.value || !priceEl.value || !stockEl.value) {
-                            alert('Please fill in Variant Name, Price, and Stock level to add.');
+                          if (!trimmedName || !parsedPrice || parsedPrice <= 0) {
+                            alert('Please enter a Frame Size / Variant Name and a valid Price (> 0).');
+                            return;
+                          }
+                          if (parsedOffer > 0 && parsedOffer >= parsedPrice) {
+                            alert('Offer Price must be lower than the Regular Price (or leave Offer Price blank).');
                             return;
                           }
 
-                          const newVar = {
-                            id: `var_${Date.now()}`,
-                            name: nameEl.value,
-                            sku: skuEl.value || `SKU-VAR-${Math.floor(1000 + Math.random() * 9000)}`,
-                            price: Number(priceEl.value),
-                            stock: Number(stockEl.value),
+                          const newVar: NonNullable<ProductItem['variants']>[number] = {
+                            id: `var_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+                            name: trimmedName,
+                            sku: newVarSku.trim() || `SKU-VAR-${Math.floor(1000 + Math.random() * 9000)}`,
+                            price: parsedPrice,
+                            ...(parsedOffer > 0 && parsedOffer < parsedPrice ? { discountPrice: parsedOffer } : {}),
+                            stock: parsedStock,
                             image: pImage || '',
                             status: 'Active' as const
                           };
 
                           setPVariants([...(pVariants || []), newVar]);
-                          nameEl.value = '';
-                          skuEl.value = '';
-                          priceEl.value = '';
-                          stockEl.value = '';
+                          setNewVarName('');
+                          setNewVarSku('');
+                          setNewVarPrice('');
+                          setNewVarDiscountPrice('');
+                          setNewVarStock('10');
                         }}
                         className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xxs rounded py-2 transition-colors uppercase font-mono tracking-wider"
                       >
-                        + Add Row
+                        + Add Size
                       </button>
                     </div>
                   </div>
 
-                  {/* Variants List Table */}
+                  {/* Inline-Editable Variants List Table */}
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xxs font-mono">
                       <thead>
                         <tr className="border-b border-slate-800 text-slate-400">
-                          <th className="py-2">Variant Title / Name</th>
-                          <th className="py-2">Variant SKU</th>
-                          <th className="py-2">Price (INR)</th>
-                          <th className="py-2">Available Stock</th>
-                          <th className="py-2">Status</th>
+                          <th className="py-2 pr-2">Frame Size / Variant Name</th>
+                          <th className="py-2 pr-2">SKU</th>
+                          <th className="py-2 pr-2">Price (₹)</th>
+                          <th className="py-2 pr-2">Offer Price (₹)</th>
+                          <th className="py-2 pr-2">Stock</th>
+                          <th className="py-2 pr-2">Status</th>
                           <th className="py-2 text-right">Delete</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-900">
                         {!pVariants || pVariants.length === 0 ? (
                           <tr>
-                            <td colSpan={6} className="py-4 text-center text-slate-600 italic">No custom variants created. This product will sell as a single baseline item.</td>
+                            <td colSpan={7} className="py-5 text-center text-slate-500 italic">
+                              No size variants added. Products without size variants continue using the single baseline price from Tab 2.
+                            </td>
                           </tr>
                         ) : (
                           pVariants.map((v) => (
                             <tr key={v.id} className="hover:bg-slate-950/40 text-slate-300">
-                              <td className="py-2.5 font-bold text-slate-200">{v.name}</td>
-                              <td className="py-2.5 text-slate-400">{v.sku}</td>
-                              <td className="py-2.5 text-emerald-400 font-bold">₹{v.price}</td>
-                              <td className="py-2.5">{v.stock} units</td>
-                              <td className="py-2.5">
-                                <span className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold ${v.status === 'Active' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-slate-800 text-slate-500'}`}>
-                                  {v.status}
-                                </span>
+                              <td className="py-2 pr-2">
+                                <input
+                                  type="text"
+                                  value={v.name}
+                                  onChange={(e) =>
+                                    setPVariants(
+                                      pVariants.map((x) => (x.id === v.id ? { ...x, name: e.target.value } : x))
+                                    )
+                                  }
+                                  className="w-full min-w-[115px] bg-slate-900 border border-slate-800 rounded px-2 py-1 text-white font-bold outline-none focus:border-amber-400/50"
+                                />
                               </td>
-                              <td className="py-2.5 text-right">
+                              <td className="py-2 pr-2">
+                                <input
+                                  type="text"
+                                  value={v.sku || ''}
+                                  onChange={(e) =>
+                                    setPVariants(
+                                      pVariants.map((x) => (x.id === v.id ? { ...x, sku: e.target.value } : x))
+                                    )
+                                  }
+                                  className="w-28 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-slate-300 outline-none focus:border-amber-400/50"
+                                />
+                              </td>
+                              <td className="py-2 pr-2">
+                                <input
+                                  type="number"
+                                  min="0"
+                                  value={v.price}
+                                  onChange={(e) =>
+                                    setPVariants(
+                                      pVariants.map((x) =>
+                                        x.id === v.id ? { ...x, price: Math.max(0, Number(e.target.value) || 0) } : x
+                                      )
+                                    )
+                                  }
+                                  className="w-24 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-emerald-400 font-bold outline-none focus:border-amber-400/50"
+                                />
+                              </td>
+                              <td className="py-2 pr-2">
+                                <input
+                                  type="number"
+                                  min="0"
+                                  placeholder="Optional"
+                                  value={v.discountPrice ?? ''}
+                                  onChange={(e) => {
+                                    const raw = e.target.value;
+                                    setPVariants(
+                                      pVariants.map((x) => {
+                                        if (x.id !== v.id) return x;
+                                        if (raw === '' || Number(raw) <= 0) {
+                                          const { discountPrice: _omit, ...rest } = x;
+                                          return rest;
+                                        }
+                                        return { ...x, discountPrice: Number(raw) };
+                                      })
+                                    );
+                                  }}
+                                  className="w-24 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-amber-400 font-bold outline-none focus:border-amber-400/50"
+                                />
+                              </td>
+                              <td className="py-2 pr-2">
+                                <input
+                                  type="number"
+                                  min="0"
+                                  value={v.stock}
+                                  onChange={(e) =>
+                                    setPVariants(
+                                      pVariants.map((x) =>
+                                        x.id === v.id ? { ...x, stock: Math.max(0, Number(e.target.value) || 0) } : x
+                                      )
+                                    )
+                                  }
+                                  className="w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-slate-200 outline-none focus:border-amber-400/50"
+                                />
+                              </td>
+                              <td className="py-2 pr-2">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setPVariants(
+                                      pVariants.map((x) =>
+                                        x.id === v.id
+                                          ? { ...x, status: x.status === 'Active' ? 'Inactive' : 'Active' }
+                                          : x
+                                      )
+                                    )
+                                  }
+                                  className={`px-2 py-1 rounded text-[9px] font-extrabold cursor-pointer transition-colors ${
+                                    v.status === 'Active'
+                                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                                      : 'bg-slate-800 text-slate-400 border border-slate-700'
+                                  }`}
+                                >
+                                  {v.status}
+                                </button>
+                              </td>
+                              <td className="py-2 text-right">
                                 <button
                                   type="button"
                                   onClick={() => setPVariants(pVariants.filter(x => x.id !== v.id))}
-                                  className="p-1 hover:bg-rose-500/10 rounded text-rose-400"
+                                  className="p-1.5 hover:bg-rose-500/10 rounded text-rose-400"
+                                  title="Delete size"
                                 >
                                   ✕
                                 </button>
@@ -4161,18 +4404,62 @@ export const AdminDashboard: React.FC = () => {
                         </div>
                       </div>
 
-                      {pVariants && pVariants.length > 0 && (
-                        <div className="space-y-1">
-                          <span className="text-xxs text-slate-500 font-mono">Available Custom Variants:</span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {pVariants.map(v => (
-                              <span key={v.id} className="text-xxs bg-slate-900 border border-slate-800 px-2 py-1 rounded-lg text-slate-300 font-mono">
-                                {v.name} (₹{v.price})
+                      {pVariants && pVariants.length > 0 && (() => {
+                        const activePreviewVars = pVariants.filter(v => v.status === 'Active');
+                        const selectedPreviewVar =
+                          activePreviewVars.find(v => v.id === previewSelectedVariantId) || activePreviewVars[0];
+                        const effectivePreviewPrice = selectedPreviewVar
+                          ? (selectedPreviewVar.discountPrice && selectedPreviewVar.discountPrice > 0
+                              ? selectedPreviewVar.discountPrice
+                              : selectedPreviewVar.price)
+                          : (pPrice - pDiscountPrice);
+
+                        return (
+                          <div className="space-y-2.5 bg-slate-950 p-3.5 rounded-xl border border-amber-500/20">
+                            <div className="flex items-center justify-between">
+                              <span className="text-xxs text-slate-400 font-mono uppercase">Interactive Size Selector Preview:</span>
+                              <span className="text-sm font-extrabold text-amber-400 font-mono">
+                                ₹{effectivePreviewPrice.toLocaleString('en-IN')}
                               </span>
-                            ))}
+                            </div>
+                            {activePreviewVars.length > 0 && (
+                              <select
+                                value={selectedPreviewVar?.id || ''}
+                                onChange={(e) => setPreviewSelectedVariantId(e.target.value)}
+                                className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-amber-400"
+                              >
+                                {activePreviewVars.map(v => {
+                                  const vp = v.discountPrice && v.discountPrice > 0 ? v.discountPrice : v.price;
+                                  return (
+                                    <option key={v.id} value={v.id}>
+                                      {v.name} — ₹{vp.toLocaleString('en-IN')}
+                                    </option>
+                                  );
+                                })}
+                              </select>
+                            )}
+                            <div className="flex flex-wrap gap-1.5">
+                              {pVariants.map(v => {
+                                const vp = v.discountPrice && v.discountPrice > 0 ? v.discountPrice : v.price;
+                                return (
+                                  <button
+                                    key={v.id}
+                                    type="button"
+                                    onClick={() => setPreviewSelectedVariantId(v.id)}
+                                    className={`text-xxs px-2 py-1 rounded-lg font-mono border transition-colors ${
+                                      selectedPreviewVar?.id === v.id
+                                        ? 'bg-amber-400/15 border-amber-400 text-amber-300 font-bold'
+                                        : 'bg-slate-900 border-slate-800 text-slate-300'
+                                    }`}
+                                  >
+                                    {v.name} (₹{vp.toLocaleString('en-IN')})
+                                  </button>
+                                );
+                              })}
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        );
+                      })()}
                     </div>
                   </div>
                 </div>

@@ -1111,6 +1111,31 @@ export const Cart: React.FC<CartProps> = ({
                   Order Summary
                 </h3>
 
+                <div className="space-y-2 border-b border-slate-800/70 pb-3 text-xs">
+                  {cart.map((item) => {
+                    const itemKey = item.id || `${item.productId || item.product.id}_${item.selectedVariantId || ''}`;
+                    const lineTotal = getItemLineSubtotal(item);
+                    return (
+                      <div key={itemKey} className="flex justify-between items-start gap-2 text-slate-300">
+                        <div className="min-w-0">
+                          <p className="font-medium text-white truncate">{item.product.title}</p>
+                          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+                            <span>Qty: {item.quantity}</span>
+                            {item.selectedVariantName && (
+                              <span className="text-amber-400 font-mono">
+                                • {item.itemType === 'wedding_card' ? item.selectedVariantName : `Size: ${item.selectedVariantName}`}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <span className="font-semibold text-white shrink-0">
+                          ₹{lineTotal.toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
                 <div className="space-y-2 font-sans text-slate-400">
                   <div className="flex justify-between">
                     <span>Subtotal:</span>
@@ -1285,31 +1310,40 @@ export const Cart: React.FC<CartProps> = ({
               Your Shopping Wishlist
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {wishlist.map((p) => (
-                <div key={p.id} className="bg-slate-950 border border-slate-850 p-4 rounded-xl flex items-center justify-between gap-4 text-xs">
-                  <div className="flex items-center space-x-3">
-                    <StudioImage src={p.image} fallback={STUDIO_IMAGES.luxuryAlbumFrame} alt={p.title} className="h-12 w-12 rounded-lg object-cover border border-slate-800" />
-                    <div>
-                      <h4 className="font-bold text-white line-clamp-1">{p.title}</h4>
-                      <p className="text-amber-500 font-bold mt-0.5">₹{(p.discountPrice || p.price).toLocaleString('en-IN')}</p>
+              {wishlist.map((p) => {
+                const activeVars = (p.variants || []).filter((v) => v.status === 'Active');
+                const hasVars = activeVars.length > 0;
+                const displayPrice = hasVars
+                  ? Math.min(...activeVars.map((v) => v.discountPrice || v.price))
+                  : (p.discountPrice || p.price);
+                return (
+                  <div key={p.id} className="bg-slate-950 border border-slate-850 p-4 rounded-xl flex items-center justify-between gap-4 text-xs">
+                    <div className="flex items-center space-x-3">
+                      <StudioImage src={p.image} fallback={STUDIO_IMAGES.luxuryAlbumFrame} alt={p.title} className="h-12 w-12 rounded-lg object-cover border border-slate-800" />
+                      <div>
+                        <h4 className="font-bold text-white line-clamp-1">{p.title}</h4>
+                        <p className="text-amber-500 font-bold mt-0.5">
+                          {hasVars ? `From ₹${displayPrice.toLocaleString('en-IN')}` : `₹${displayPrice.toLocaleString('en-IN')}`}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2 shrink-0">
+                      <button
+                        onClick={() => onMoveToCart(p)}
+                        className="px-2.5 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold rounded text-xxs transition-colors"
+                      >
+                        Move to Cart
+                      </button>
+                      <button
+                        onClick={() => onRemoveFromWishlist(p)}
+                        className="px-2.5 py-1.5 bg-slate-900 hover:bg-rose-500/10 text-rose-400 border border-slate-800 hover:border-rose-500/25 rounded text-xxs"
+                      >
+                        Remove
+                      </button>
                     </div>
                   </div>
-                  <div className="flex flex-col gap-2 shrink-0">
-                    <button
-                      onClick={() => onMoveToCart(p)}
-                      className="px-2.5 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold rounded text-xxs transition-colors"
-                    >
-                      Move to Cart
-                    </button>
-                    <button
-                      onClick={() => onRemoveFromWishlist(p)}
-                      className="px-2.5 py-1.5 bg-slate-900 hover:bg-rose-500/10 text-rose-400 border border-slate-800 hover:border-rose-500/25 rounded text-xxs"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -1341,14 +1375,32 @@ export const Cart: React.FC<CartProps> = ({
 
             {/* Payment Details */}
             <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 overflow-y-auto flex-1">
-              <div className="flex justify-between items-center bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-100">
-                <div>
-                  <p className="text-xxs text-slate-500 uppercase font-semibold">Payment Amount</p>
-                  <p className="text-xl sm:text-2xl font-extrabold text-slate-900">₹{grandTotal.toLocaleString('en-IN')}</p>
+              <div className="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-100 space-y-2.5">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <p className="text-xxs text-slate-500 uppercase font-semibold">Payment Amount</p>
+                    <p className="text-xl sm:text-2xl font-extrabold text-slate-900">₹{grandTotal.toLocaleString('en-IN')}</p>
+                  </div>
+                  <div className="text-right text-xxs text-slate-500">
+                    <p className="font-semibold text-slate-800">TAX INVOICE</p>
+                    <p>Order Summary ({cart.length} {cart.length === 1 ? 'item' : 'items'})</p>
+                  </div>
                 </div>
-                <div className="text-right text-xxs text-slate-500">
-                  <p className="font-semibold text-slate-800">TAX INVOICE</p>
-                  <p>Order #{Math.floor(100000 + Math.random() * 900000)}</p>
+                <div className="border-t border-slate-200/80 pt-2 space-y-1 max-h-24 overflow-y-auto text-[11px] text-slate-600">
+                  {cart.map((item) => {
+                    const itemKey = item.id || `${item.productId || item.product.id}_${item.selectedVariantId || ''}`;
+                    return (
+                      <div key={itemKey} className="flex justify-between gap-2">
+                        <span className="truncate">
+                          {item.product.title}
+                          {item.selectedVariantName ? ` (${item.itemType === 'wedding_card' ? item.selectedVariantName : `Size: ${item.selectedVariantName}`})` : ''} × {item.quantity}
+                        </span>
+                        <span className="font-semibold text-slate-900 shrink-0">
+                          ₹{getItemLineSubtotal(item).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 

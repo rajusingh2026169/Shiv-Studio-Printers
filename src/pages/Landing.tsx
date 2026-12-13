@@ -646,41 +646,59 @@ export const Landing: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {products.map((product) => (
-                  <div
-                    key={product.id}
-                    className="bg-[#1A1A1A] border border-white/10 rounded-xl p-4 flex flex-col justify-between space-y-4"
-                  >
-                    <div>
-                      <div className="aspect-square rounded-lg overflow-hidden bg-[#111111]">
-                        <StudioImage
-                          src={product.image || product.thumbnailUrl}
-                          fallback={STUDIO_IMAGES.luxuryAlbumFrame}
-                          alt={product.title}
-                          className="w-full h-full object-cover"
-                          loading="lazy"
-                        />
+                {products.map((product) => {
+                  const activeVars = (product.variants || []).filter(v => v.status === 'Active');
+                  const hasVars = activeVars.length > 0;
+                  const minPrice = hasVars
+                    ? Math.min(...activeVars.map(v => v.discountPrice || v.price))
+                    : Number(product.discountPrice || product.price);
+                  const maxPrice = hasVars
+                    ? Math.max(...activeVars.map(v => v.discountPrice || v.price))
+                    : minPrice;
+
+                  return (
+                    <div
+                      key={product.id}
+                      className="bg-[#1A1A1A] border border-white/10 rounded-xl p-4 flex flex-col justify-between space-y-4"
+                    >
+                      <div>
+                        <div className="aspect-square rounded-lg overflow-hidden bg-[#111111]">
+                          <StudioImage
+                            src={product.image || product.thumbnailUrl}
+                            fallback={STUDIO_IMAGES.luxuryAlbumFrame}
+                            alt={product.title}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        </div>
+                        <p className="text-[11px] uppercase tracking-wider text-neutral-400 mt-3">
+                          {product.category}
+                        </p>
+                        <h3 className="text-sm font-semibold text-white mt-1 line-clamp-1">
+                          {product.title}
+                        </h3>
+                        {hasVars && (
+                          <p className="text-[11px] text-[#D4AF37]/80 font-mono mt-1">
+                            {activeVars.length} Sizes Available
+                          </p>
+                        )}
                       </div>
-                      <p className="text-[11px] uppercase tracking-wider text-neutral-400 mt-3">
-                        {product.category}
-                      </p>
-                      <h3 className="text-sm font-semibold text-white mt-1 line-clamp-1">
-                        {product.title}
-                      </h3>
+                      <div className="flex items-center justify-between pt-3 border-t border-white/10">
+                        <span className="text-base font-bold text-[#D4AF37] tabular-nums">
+                          {hasVars && minPrice !== maxPrice
+                            ? `₹${minPrice.toLocaleString('en-IN')} - ₹${maxPrice.toLocaleString('en-IN')}`
+                            : `₹${minPrice.toLocaleString('en-IN')}`}
+                        </span>
+                        <Link
+                          to="/store"
+                          className="px-4 py-2 bg-[#D4AF37] hover:bg-[#E5C158] text-[#111111] font-semibold text-xs rounded-lg"
+                        >
+                          {hasVars ? 'Choose Size' : 'Select Option'}
+                        </Link>
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between pt-3 border-t border-white/10">
-                      <span className="text-base font-bold text-[#D4AF37] tabular-nums">
-                        ₹{Number(product.discountPrice || product.price).toLocaleString('en-IN')}
-                      </span>
-                      <Link
-                        to="/store"
-                        className="px-4 py-2 bg-[#D4AF37] hover:bg-[#E5C158] text-[#111111] font-semibold text-xs rounded-lg"
-                      >
-                        Select Option
-                      </Link>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}

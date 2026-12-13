@@ -33,10 +33,12 @@ export const Store: React.FC<StoreProps> = ({ onAddToCart, onToggleWishlist, wis
   const handleSelectProduct = async (product: ProductItem) => {
     setSelectedProduct(product);
     
-    // Auto-select first active variant if variants exist
+    // Auto-select first active in-stock variant if variants exist
     if (product.variants && Array.isArray(product.variants) && product.variants.length > 0) {
       const activeVars = product.variants.filter(v => v.status === 'Active');
-      setSelectedVariant(activeVars.length > 0 ? activeVars[0] : product.variants[0]);
+      const pool = activeVars.length > 0 ? activeVars : product.variants;
+      const inStockFirst = pool.find(v => v.stock > 0);
+      setSelectedVariant(inStockFirst || pool[0]);
     } else {
       setSelectedVariant(null);
     }
@@ -246,11 +248,26 @@ export const Store: React.FC<StoreProps> = ({ onAddToCart, onToggleWishlist, wis
                       className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
                       loading="lazy"
                     />
-                    {product.discountPrice && (
-                      <span className="absolute top-2.5 left-2.5 bg-rose-600 text-white font-extrabold text-xxs px-2.5 py-1 rounded-md">
-                        SALE {Math.round(((product.price - product.discountPrice) / product.price) * 100)}%
-                      </span>
-                    )}
+                    {(() => {
+                      const activeVars = (product.variants || []).filter(v => v.status === 'Active');
+                      if (activeVars.length > 0) {
+                        const discountedVar = activeVars.find(v => v.discountPrice && v.discountPrice > 0 && v.discountPrice < v.price);
+                        if (!discountedVar) return null;
+                        return (
+                          <span className="absolute top-2.5 left-2.5 bg-rose-600 text-white font-extrabold text-xxs px-2.5 py-1 rounded-md">
+                            SALE {Math.round(((discountedVar.price - discountedVar.discountPrice!) / discountedVar.price) * 100)}%
+                          </span>
+                        );
+                      }
+                      if (product.discountPrice && product.discountPrice < product.price) {
+                        return (
+                          <span className="absolute top-2.5 left-2.5 bg-rose-600 text-white font-extrabold text-xxs px-2.5 py-1 rounded-md">
+                            SALE {Math.round(((product.price - product.discountPrice) / product.price) * 100)}%
+                          </span>
+                        );
+                      }
+                      return null;
+                    })()}
                   </div>
 
                   <div className="mt-4 space-y-1.5">
@@ -276,6 +293,9 @@ export const Store: React.FC<StoreProps> = ({ onAddToCart, onToggleWishlist, wis
                     const hasVars = activeVariants.length > 0;
                     const minPrice = hasVars ? Math.min(...activeVariants.map(v => v.discountPrice || v.price)) : (product.discountPrice || product.price);
                     const maxPrice = hasVars ? Math.max(...activeVariants.map(v => v.discountPrice || v.price)) : (product.discountPrice || product.price);
+                    const isFrameProduct =
+                      product.category.toLowerCase().includes('frame') ||
+                      (product.title || '').toLowerCase().includes('frame');
 
                     return (
                       <div className="space-y-1 mb-4">
@@ -293,7 +313,7 @@ export const Store: React.FC<StoreProps> = ({ onAddToCart, onToggleWishlist, wis
                         </div>
                         {hasVars && (
                           <span className="inline-block text-xxs font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
-                            {activeVariants.length} Sizes / Options
+                            {activeVariants.length} {isFrameProduct ? 'Frame Sizes' : 'Sizes / Options'}
                           </span>
                         )}
                       </div>
@@ -461,55 +481,86 @@ export const Store: React.FC<StoreProps> = ({ onAddToCart, onToggleWishlist, wis
                     )}
                   </div>
 
-                  {/* Dynamic Variant Selector */}
-                  {hasVariants && (
-                    <div className="space-y-2 pt-1">
-                      <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-                          <Layers className="h-3.5 w-3.5 text-amber-400" />
-                          <span>Select Size / Option:</span>
-                        </label>
-                        {selectedVariant && (
-                          <span className="text-xxs font-mono text-amber-400 font-semibold">
-                            {selectedVariant.name}
-                          </span>
-                        )}
-                      </div>
+                  {/* Dynamic Variant / Frame Size Selector */}
+                  {hasVariants && (() => {
+                    const isFrameProduct =
+                      selectedProduct.category.toLowerCase().includes('frame') ||
+                      (selectedProduct.title || '').toLowerCase().includes('frame');
 
-                      <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
-                        {activeVariants.map((variant) => {
-                          const isSelected = selectedVariant?.id === variant.id;
-                          const variantPrice = variant.discountPrice || variant.price;
-                          const isOutOfStock = variant.stock <= 0;
+                    return (
+                      <div className="space-y-2.5 pt-1">
+                        <div className="flex items-center justify-between">
+                          <label
+                            htmlFor="store-frame-size-select"
+                            className="text-xs font-bold text-slate-300 flex items-center gap-1.5"
+                          >
+                            <Layers className="h-3.5 w-3.5 text-amber-400" />
+                            <span>{isFrameProduct ? 'Select Frame Size:' : 'Select Size / Option:'}</span>
+                          </label>
+                          {selectedVariant && (
+                            <span className="text-xxs font-mono text-amber-400 font-semibold">
+                              {selectedVariant.name}
+                            </span>
+                          )}
+                        </div>
 
-                          return (
-                            <button
-                              key={variant.id}
-                              type="button"
-                              onClick={() => setSelectedVariant(variant)}
-                              className={`p-2.5 rounded-xl border text-left transition-all ${
-                                isSelected
-                                  ? 'border-amber-400 bg-amber-400/10 text-white ring-1 ring-amber-400 shadow-md shadow-amber-500/10'
-                                  : 'border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-700 hover:bg-slate-850'
-                              } ${isOutOfStock ? 'opacity-50' : ''}`}
-                            >
-                              <p className="text-xs font-bold truncate">{variant.name}</p>
-                              <div className="flex items-center justify-between mt-1">
-                                <span className="text-xs font-extrabold text-amber-400">
-                                  ₹{variantPrice.toLocaleString('en-IN')}
-                                </span>
-                                {isOutOfStock ? (
-                                  <span className="text-xxs text-rose-400 font-medium">Out of Stock</span>
-                                ) : variant.stock < 5 ? (
-                                  <span className="text-xxs text-amber-500 font-mono">{variant.stock} left</span>
-                                ) : null}
-                              </div>
-                            </button>
-                          );
-                        })}
+                        {/* Size Dropdown for Instant Selection */}
+                        <select
+                          id="store-frame-size-select"
+                          value={selectedVariant?.id || ''}
+                          onChange={(e) => {
+                            const matched = activeVariants.find((v) => v.id === e.target.value);
+                            if (matched) setSelectedVariant(matched);
+                          }}
+                          className="w-full bg-slate-950 border border-slate-700 hover:border-amber-400/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white outline-none transition-colors cursor-pointer"
+                        >
+                          {activeVariants.map((variant) => {
+                            const vPrice = variant.discountPrice || variant.price;
+                            return (
+                              <option key={variant.id} value={variant.id}>
+                                {variant.name} — ₹{vPrice.toLocaleString('en-IN')}
+                                {variant.stock <= 0 ? ' (Out of Stock)' : ''}
+                              </option>
+                            );
+                          })}
+                        </select>
+
+                        {/* Quick-Click Size Options Grid */}
+                        <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
+                          {activeVariants.map((variant) => {
+                            const isSelected = selectedVariant?.id === variant.id;
+                            const variantPrice = variant.discountPrice || variant.price;
+                            const isOutOfStock = variant.stock <= 0;
+
+                            return (
+                              <button
+                                key={variant.id}
+                                type="button"
+                                onClick={() => setSelectedVariant(variant)}
+                                className={`p-2.5 rounded-xl border text-left transition-all ${
+                                  isSelected
+                                    ? 'border-amber-400 bg-amber-400/10 text-white ring-1 ring-amber-400 shadow-md shadow-amber-500/10'
+                                    : 'border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-700 hover:bg-slate-850'
+                                } ${isOutOfStock ? 'opacity-50' : ''}`}
+                              >
+                                <p className="text-xs font-bold truncate">{variant.name}</p>
+                                <div className="flex items-center justify-between mt-1">
+                                  <span className="text-xs font-extrabold text-amber-400">
+                                    ₹{variantPrice.toLocaleString('en-IN')}
+                                  </span>
+                                  {isOutOfStock ? (
+                                    <span className="text-xxs text-rose-400 font-medium">Out of Stock</span>
+                                  ) : variant.stock < 5 ? (
+                                    <span className="text-xxs text-amber-500 font-mono">{variant.stock} left</span>
+                                  ) : null}
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    );
+                  })()}
 
                   <p className="text-xs text-slate-400 leading-relaxed">{selectedProduct.description}</p>
 

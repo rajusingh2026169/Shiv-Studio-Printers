@@ -116,6 +116,32 @@ export async function prepareCleanProductDoc(productData: Partial<ProductItem>, 
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
+  const cleanVariants = Array.isArray(productData.variants)
+    ? productData.variants
+        .filter((v) => v && typeof v.name === 'string' && v.name.trim() !== '')
+        .map((v, idx) => {
+          const vPrice = Math.max(0, Number(v.price) || 0);
+          const vDiscount = v.discountPrice !== undefined ? Number(v.discountPrice) : 0;
+          const sanitized: Record<string, any> = {
+            id: v.id || `var_${productId}_${idx}`,
+            name: v.name.trim(),
+            price: vPrice,
+            stock: Math.max(0, Number(v.stock) || 0),
+            status: v.status === 'Inactive' ? 'Inactive' : 'Active'
+          };
+          if (v.sku && String(v.sku).trim() !== '') {
+            sanitized.sku = String(v.sku).trim();
+          }
+          if (vDiscount > 0 && vDiscount < vPrice) {
+            sanitized.discountPrice = vDiscount;
+          }
+          if (v.image && String(v.image).trim() !== '') {
+            sanitized.image = String(v.image).trim();
+          }
+          return sanitized;
+        })
+    : [];
+
   // Construct clean product document containing only required fields
   const cleanDoc: Record<string, any> = {
     id: productId,
@@ -145,8 +171,8 @@ export async function prepareCleanProductDoc(productData: Partial<ProductItem>, 
     trackInventory: productData.trackInventory !== false,
     shortDescription: productData.shortDescription || '',
     specifications: productData.specifications || {},
-    variants: Array.isArray(productData.variants) ? productData.variants : [],
-    enableVariants: productData.enableVariants !== undefined ? productData.enableVariants : (Array.isArray(productData.variants) && productData.variants.length > 0),
+    variants: cleanVariants,
+    enableVariants: productData.enableVariants !== undefined ? productData.enableVariants : cleanVariants.length > 0,
     customization: productData.customization || {},
     delivery: productData.delivery || {},
     seo: productData.seo || {},

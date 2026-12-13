@@ -148,16 +148,21 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ isOpen, onClose, doc
     if (type === 'order' && order) {
       order.items.forEach((item) => {
         const itemLineTotal = item.price * item.quantity + (item.printingCharge || 0) + (item.customizationCharge || 0);
-        const itemDesc = item.designCode
-          ? `${item.productTitle}`
-          : item.variantName
-            ? `${item.productTitle} (${item.variantName})`
-            : item.productTitle;
-        doc.text(itemDesc, 18, startY);
+        const itemTitleLine = item.productTitle.length > 52 ? `${item.productTitle.slice(0, 49)}...` : item.productTitle;
+        doc.text(itemTitleLine, 18, startY);
         doc.text(item.quantity.toString(), 125, startY);
         doc.text(`Rs. ${item.price.toFixed(2)}`, 145, startY);
         doc.text(`Rs. ${itemLineTotal.toFixed(2)}`, 175, startY);
-        startY += 6;
+        startY += 5.5;
+        if (item.variantName) {
+          doc.setFontSize(8);
+          doc.setTextColor(100, 116, 139);
+          const sizeLabel = item.itemType === 'wedding_card' ? item.variantName : `Size: ${item.variantName}`;
+          doc.text(sizeLabel, 20, startY);
+          startY += 4.5;
+          doc.setFontSize(9);
+          doc.setTextColor(15, 23, 42);
+        }
         if (item.itemType === 'wedding_card' || item.weddingCardCustomization) {
           doc.setFontSize(7.5);
           doc.setTextColor(100, 116, 139);
@@ -179,7 +184,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ isOpen, onClose, doc
           doc.setFontSize(9);
           doc.setTextColor(15, 23, 42);
         }
-        startY += 2;
+        startY += 2.5;
       });
 
       doc.line(15, startY + 2, 195, startY + 2);

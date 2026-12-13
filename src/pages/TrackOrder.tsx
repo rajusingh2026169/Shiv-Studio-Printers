@@ -316,8 +316,9 @@ export const TrackOrder: React.FC = () => {
                       <p className="text-slate-500 font-semibold uppercase tracking-wider font-mono">Items In Bundle</p>
                       <ul className="list-disc pl-4 mt-2 text-slate-300 space-y-1">
                         {order.items.map((item, idx) => (
-                          <li key={idx} className="line-clamp-1">
-                            {item.productTitle} (x{item.quantity})
+                          <li key={idx} className="line-clamp-2">
+                            {item.productTitle}
+                            {item.variantName ? ` — Size: ${item.variantName}` : ''} • ₹{Number(item.price || 0).toLocaleString('en-IN')} (x{item.quantity})
                             {item.selectedColor || item.selectedFinish ? ` — ${[item.selectedColor, item.selectedFinish].filter(Boolean).join(', ')}` : ''}
                           </li>
                         ))}

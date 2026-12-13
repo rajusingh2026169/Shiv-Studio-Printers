@@ -181,7 +181,13 @@ const MainAppContent: React.FC = () => {
   };
 
   const handleMoveToCart = (product: ProductItem, variant?: ProductVariant) => {
-    handleAddToCart(product, variant);
+    let resolvedVariant = variant;
+    if (!resolvedVariant && product.variants && product.variants.length > 0) {
+      const activeVars = product.variants.filter((v) => v.status === 'Active');
+      const pool = activeVars.length > 0 ? activeVars : product.variants;
+      resolvedVariant = pool.find((v) => v.stock > 0) || pool[0];
+    }
+    handleAddToCart(product, resolvedVariant);
     handleRemoveFromWishlist(product);
   };
 

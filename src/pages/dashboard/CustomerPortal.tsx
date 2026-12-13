@@ -351,9 +351,23 @@ export const CustomerPortal: React.FC = () => {
                                 </span>
                               )}
                             </div>
-                            <h4 className="font-bold text-white truncate max-w-[260px]">
-                              {order.items.map(i => i.productTitle).join(', ')}
-                            </h4>
+                            <div className="space-y-1">
+                              {order.items.map((item, idx) => (
+                                <div key={idx} className="flex flex-wrap items-center gap-1.5">
+                                  <h4 className="font-bold text-white truncate max-w-[230px]">
+                                    {item.productTitle}
+                                  </h4>
+                                  {item.variantName && (
+                                    <span className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 font-mono text-[10px]">
+                                      {item.itemType === 'wedding_card' ? item.variantName : `Size: ${item.variantName}`}
+                                    </span>
+                                  )}
+                                  <span className="text-[11px] text-slate-400 font-mono">
+                                    ₹{Number(item.price || 0).toLocaleString('en-IN')} × {item.quantity}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
                             <p className="text-xxs text-slate-400">Paid: ₹{order.total.toLocaleString('en-IN')}</p>
                             <div className="flex flex-wrap items-center gap-2 pt-0.5">
                               <span className="text-amber-500 font-semibold text-xxs font-mono uppercase">
