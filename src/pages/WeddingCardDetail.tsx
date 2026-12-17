@@ -498,7 +498,7 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
             </div>
 
             {/* Color & Finish Variant Selectors */}
-            <div className="bg-[#1A1A1A] border border-white/10 rounded-3xl p-6 space-y-5 shadow-xl">
+            <div className="bg-[#1A1A1A] border border-white/10 rounded-3xl p-4 sm:p-6 space-y-5 shadow-xl">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400">
@@ -572,7 +572,7 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
                     <label className="text-xs text-neutral-400">Custom Qty:</label>
                     <input
                       type="number"
@@ -580,7 +580,7 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
                       step={10}
                       value={quantity}
                       onChange={(e) => setQuantity(Math.max(moq, Number(e.target.value) || moq))}
-                      className="w-32 bg-[#111111] border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono font-bold text-center focus:outline-none focus:border-[#D4AF37] tabular-nums"
+                      className="w-28 sm:w-32 bg-[#111111] border border-white/15 rounded-xl px-3 py-2 text-sm text-white font-mono font-bold text-center focus:outline-none focus:border-[#D4AF37] tabular-nums"
                     />
                     <span className="text-xs text-neutral-400 font-mono">cards</span>
                   </div>
@@ -635,7 +635,7 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
                   <span>Fill Wedding Details &amp; Add to Cart Below</span>
                 </a>
 
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => setShowQuoteModal(true)}
@@ -658,7 +658,7 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
             </div>
 
             {/* Workflow Highlights */}
-            <div className="grid grid-cols-3 gap-3 text-[11px] font-mono text-neutral-300">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-[11px] font-mono text-neutral-300">
               <div className="bg-[#1A1A1A] p-3 rounded-xl border border-white/10 flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[#D4AF37] shrink-0" />
                 <span>Proof Approved Before Print</span>
@@ -678,7 +678,7 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
         {/* Dedicated Custom Wedding Card Form */}
         <section
           id="customization-form"
-          className="bg-[#1A1A1A] border border-[#D4AF37]/30 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6"
+          className="bg-[#1A1A1A] border border-[#D4AF37]/30 rounded-3xl p-4 sm:p-8 lg:p-10 shadow-2xl space-y-6"
         >
           <div className="border-b border-white/10 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -935,11 +935,11 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
             </div>
 
             {/* Customer Reference Design / Couple Photo Uploader */}
-            <div className="bg-[#111111] border border-dashed border-white/20 rounded-2xl p-5 space-y-3">
+            <div className="bg-[#111111] border border-dashed border-white/20 rounded-2xl p-4 sm:p-5 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-bold text-white flex items-center gap-2">
-                    <Upload className="h-4 w-4 text-[#D4AF37]" />
+                    <Upload className="h-4 w-4 text-[#D4AF37] shrink-0" />
                     <span>Upload Reference Design, Monogram, or Couple Photos (Optional)</span>
                   </p>
                   <p className="text-[11px] text-neutral-400 mt-0.5">
@@ -947,7 +947,7 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
                   </p>
                 </div>
 
-                <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-[#D4AF37] font-bold text-xs cursor-pointer transition-colors shrink-0">
+                <label className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-[#D4AF37] font-bold text-xs cursor-pointer transition-colors shrink-0">
                   <Upload className="h-3.5 w-3.5" />
                   <span>{isUploadingRef ? `Uploading ${uploadProgress}%...` : 'Choose Files'}</span>
                   <input
@@ -989,21 +989,21 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
             </div>
 
             {/* Submit Customization to Cart */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10">
-              <div className="text-xs text-neutral-400 font-mono">
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-white/10">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 text-xs text-neutral-400 font-mono text-center sm:text-left">
                 <span>Color: <strong className="text-white">{selectedColor || 'Default'}</strong></span>
-                <span className="mx-2">•</span>
+                <span className="hidden sm:inline">•</span>
                 <span>Finish: <strong className="text-white">{selectedFinish || 'Standard'}</strong></span>
-                <span className="mx-2">•</span>
+                <span className="hidden sm:inline">•</span>
                 <span>Total: <strong className="text-[#D4AF37]">₹{breakdown.totalAmount.toLocaleString('en-IN')}</strong></span>
               </div>
 
               <button
                 type="submit"
                 disabled={isUploadingRef || card.isAvailable === false}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] disabled:opacity-50 text-[#111111] font-extrabold text-xs uppercase tracking-wider shadow-xl transition-all"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 sm:px-8 py-4 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] disabled:opacity-50 text-[#111111] font-extrabold text-xs uppercase tracking-wider shadow-xl transition-all text-center"
               >
-                <ShoppingBag className="h-4 w-4" />
+                <ShoppingBag className="h-4 w-4 shrink-0" />
                 <span>Add Customized Invitation to Cart — ₹{breakdown.totalAmount.toLocaleString('en-IN')}</span>
               </button>
             </div>
@@ -1073,9 +1073,9 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
 
       {/* Quote Request Modal */}
       {showQuoteModal && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#1A1A1A] border border-white/15 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
-            <div className="p-6 bg-[#111111] border-b border-white/10 flex justify-between items-center">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-[#1A1A1A] border border-white/15 rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl my-auto">
+            <div className="p-4 sm:p-6 bg-[#111111] border-b border-white/10 flex justify-between items-center shrink-0">
               <div>
                 <span className="px-2 py-0.5 rounded bg-[#D4AF37] text-[#111111] font-mono font-bold text-[11px]">
                   CODE: #{card.designCode}
@@ -1130,7 +1130,7 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
                     console.error('Error submitting card quote:', err);
                   }
                 }}
-                className="p-6 space-y-4"
+                className="p-4 sm:p-6 space-y-4 overflow-y-auto"
               >
                 <div>
                   <label className="block text-[11px] font-mono uppercase text-neutral-400 mb-1">
@@ -1173,17 +1173,17 @@ export const WeddingCardDetail: React.FC<WeddingCardDetailProps> = ({
                   />
                 </div>
 
-                <div className="pt-2 flex justify-end gap-3">
+                <div className="pt-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => setShowQuoteModal(false)}
-                    className="px-4 py-2 bg-white/10 text-neutral-200 rounded-xl text-xs font-semibold"
+                    className="w-full sm:w-auto px-4 py-2.5 bg-white/10 text-neutral-200 rounded-xl text-xs font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2 bg-[#D4AF37] text-[#111111] font-bold rounded-xl text-xs uppercase tracking-wider hover:bg-[#E5C158]"
+                    className="w-full sm:w-auto px-6 py-2.5 bg-[#D4AF37] text-[#111111] font-bold rounded-xl text-xs uppercase tracking-wider hover:bg-[#E5C158]"
                   >
                     Submit Quote Request
                   </button>

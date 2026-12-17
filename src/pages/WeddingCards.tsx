@@ -713,9 +713,9 @@ export const WeddingCards: React.FC = () => {
 
       {/* Request Written Quote Modal */}
       {quoteCard && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#1A1A1A] border border-white/15 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
-            <div className="p-6 bg-[#111111] border-b border-white/10 flex justify-between items-center">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-[#1A1A1A] border border-white/15 rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl my-auto">
+            <div className="p-4 sm:p-6 bg-[#111111] border-b border-white/10 flex justify-between items-center shrink-0">
               <div>
                 <span className="px-2 py-0.5 rounded bg-[#D4AF37] text-[#111111] font-mono font-bold text-[11px]">
                   CODE: #{quoteCard.designCode}
@@ -748,7 +748,7 @@ export const WeddingCards: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmitQuote} className="p-6 space-y-4">
+              <form onSubmit={handleSubmitQuote} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
                 <div className="p-3 bg-[#111111] rounded-xl border border-white/10 flex items-center gap-3 text-xs">
                   <StudioImage
                     src={getCardPrimaryImage(quoteCard)}
@@ -792,7 +792,7 @@ export const WeddingCards: React.FC = () => {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-[11px] font-mono uppercase text-neutral-400 mb-1">
                       Quantity
@@ -832,18 +832,18 @@ export const WeddingCards: React.FC = () => {
                   />
                 </div>
 
-                <div className="pt-2 flex justify-end gap-3">
+                <div className="pt-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => setQuoteCard(null)}
-                    className="px-4 py-2 bg-white/10 text-neutral-200 rounded-xl text-xs font-semibold"
+                    className="w-full sm:w-auto px-4 py-2.5 bg-white/10 text-neutral-200 rounded-xl text-xs font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submittingQuote}
-                    className="px-6 py-2 bg-[#D4AF37] text-[#111111] font-bold rounded-xl text-xs uppercase tracking-wider hover:bg-[#E5C158] disabled:opacity-50"
+                    className="w-full sm:w-auto px-6 py-2.5 bg-[#D4AF37] text-[#111111] font-bold rounded-xl text-xs uppercase tracking-wider hover:bg-[#E5C158] disabled:opacity-50"
                   >
                     {submittingQuote ? 'Submitting...' : 'Send Quote Request'}
                   </button>

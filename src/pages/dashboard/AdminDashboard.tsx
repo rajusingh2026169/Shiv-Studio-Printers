@@ -1713,7 +1713,7 @@ export const AdminDashboard: React.FC = () => {
 
             {/* 2. WEBSITE SETTINGS MANAGEMENT */}
             {activeTab === 'website' && (
-              <div className="bg-slate-900 border border-slate-850 p-6 sm:p-8 rounded-3xl space-y-6 animate-fade-in">
+              <div className="bg-slate-900 border border-slate-850 p-4 sm:p-6 md:p-8 rounded-3xl space-y-6 animate-fade-in">
                 <div className="border-b border-slate-850 pb-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-white">Shiv Studio Dynamic Web Configurator</h3>
                   <p className="text-xxs text-slate-400 mt-1">Changes made here are persisted in Firebase Firestore settings collection and reflect instantly on live site.</p>
@@ -1808,7 +1808,7 @@ export const AdminDashboard: React.FC = () => {
                   {/* Bank Details */}
                   <div className="space-y-4 pt-4 border-t border-slate-850">
                     <h4 className="text-xxs uppercase tracking-wider font-mono font-bold text-amber-500">Receipt Billing Bank Details & UPI Configuration</h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                       <div className="space-y-1.5">
                         <label className="text-slate-400 font-semibold">Bank Name</label>
                         <input 
@@ -2896,7 +2896,7 @@ export const AdminDashboard: React.FC = () => {
             {activeTab === 'expenses' && (
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-fade-in text-xs font-sans">
                 {/* Log expense form */}
-                <div className="bg-slate-900 border border-slate-850 p-6 rounded-3xl space-y-4">
+                <div className="bg-slate-900 border border-slate-850 p-4 sm:p-6 rounded-3xl space-y-4">
                   <h3 className="text-sm font-bold text-white uppercase tracking-wider border-b border-slate-850 pb-3">Log Capital Expense</h3>
                   <form onSubmit={handleAddExpenseSubmit} className="space-y-4 text-xs font-sans">
                     <div className="space-y-1.5">
@@ -2950,7 +2950,7 @@ export const AdminDashboard: React.FC = () => {
                 </div>
 
                 {/* historical logs list */}
-                <div className="lg:col-span-2 bg-slate-900 border border-slate-850 p-6 rounded-3xl space-y-4">
+                <div className="lg:col-span-2 bg-slate-900 border border-slate-850 p-4 sm:p-6 rounded-3xl space-y-4">
                   <h3 className="text-sm font-bold text-white uppercase tracking-wider border-b border-slate-850 pb-3">Historical Expense Statements</h3>
                   <div className="divide-y divide-slate-850 max-h-[400px] overflow-y-auto">
                     {expenses.map((exp) => (
@@ -3330,7 +3330,7 @@ export const AdminDashboard: React.FC = () => {
       {/* Product Modal */}
       {showProductModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/95 backdrop-blur-md">
-          <div className="relative w-full max-w-5xl bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 text-white text-xs font-sans max-h-[92vh] overflow-y-auto shadow-2xl">
+          <div className="relative w-full max-w-5xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 md:p-8 text-white text-xs font-sans max-h-[92vh] overflow-y-auto shadow-2xl">
             <button 
               onClick={() => setShowProductModal(false)} 
               className="absolute top-5 right-5 p-2 text-slate-400 hover:text-white transition-colors bg-slate-950/50 hover:bg-slate-950/80 rounded-full"
@@ -3393,7 +3393,7 @@ export const AdminDashboard: React.FC = () => {
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="text-slate-400 font-semibold">Store Category <span className="text-amber-500">*</span></label>
                         <select 
@@ -3426,7 +3426,7 @@ export const AdminDashboard: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="text-slate-400 font-semibold">Manufacturer Brand</label>
                         <input 
@@ -3465,7 +3465,7 @@ export const AdminDashboard: React.FC = () => {
 
                     <div className="space-y-1.5">
                       <label className="text-slate-400 font-semibold">Product Specifications (Detailed Specs)</label>
-                      <div className="grid grid-cols-2 gap-3 p-3 bg-slate-950/40 border border-slate-850 rounded-xl">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-950/40 border border-slate-850 rounded-xl">
                         <input 
                           type="text" 
                           placeholder="Material (e.g. Teakwood)" 
@@ -3548,7 +3548,7 @@ export const AdminDashboard: React.FC = () => {
                   <div className="space-y-4 bg-slate-950/30 p-5 rounded-2xl border border-slate-850/80">
                     <h4 className="font-bold text-white text-xs uppercase tracking-wider border-b border-slate-850 pb-2 mb-3 text-amber-400">📊 Pricing Book</h4>
                     
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="text-slate-400 font-semibold">Cost Price (INR)</label>
                         <input 
@@ -3571,7 +3571,7 @@ export const AdminDashboard: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="text-slate-400 font-semibold">Discount Deduction (INR)</label>
                         <input 
@@ -3591,9 +3591,9 @@ export const AdminDashboard: React.FC = () => {
                     </div>
 
                      <div className="p-3 bg-slate-950 rounded-xl border border-slate-850 space-y-3">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <span className="text-slate-300 font-bold text-xxs uppercase tracking-wider">GST Status for Product</span>
-                          <div className="flex items-center gap-3 font-mono text-xxs">
+                          <div className="flex flex-wrap items-center gap-3 font-mono text-xxs">
                             <label className="flex items-center gap-1.5 cursor-pointer">
                               <input 
                                 type="radio" 
@@ -3718,8 +3718,8 @@ export const AdminDashboard: React.FC = () => {
 
                     {pTrackInventory && (
                       <div className="space-y-4 animate-fade-in pt-2">
-                        <div className="grid grid-cols-3 gap-4">
-                          <div className="col-span-2 space-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          <div className="sm:col-span-2 space-y-1.5">
                             <label className="text-slate-400 font-semibold">Stock Level (Units) <span className="text-amber-500">*</span></label>
                             <input 
                               type="number" 
@@ -3761,7 +3761,7 @@ export const AdminDashboard: React.FC = () => {
 
                     <div className="space-y-3 pt-4 border-t border-slate-850">
                       <span className="text-xxs text-slate-500 uppercase font-mono tracking-wider">Store Badges & Promotional Labels</span>
-                      <div className="grid grid-cols-2 gap-2 text-xxs font-mono text-slate-400">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xxs font-mono text-slate-400">
                         {[
                           { id: 'featured', label: '★ Featured', val: pLabelFeatured, set: setPLabelFeatured },
                           { id: 'bestSeller', label: 'Best Seller', val: pLabelBestSeller, set: setPLabelBestSeller },
@@ -3941,7 +3941,7 @@ export const AdminDashboard: React.FC = () => {
                         })}
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 md:grid-cols-6 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
                       <input 
                         type="text" 
                         value={newVarName}
@@ -4164,7 +4164,7 @@ export const AdminDashboard: React.FC = () => {
 
               {/* TAB 5: LOGISTICS */}
               {pDrawerTab === 'delivery' && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in bg-slate-950/30 p-6 rounded-2xl border border-slate-850 text-slate-300">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in bg-slate-950/30 p-4 sm:p-6 rounded-2xl border border-slate-850 text-slate-300">
                   <div className="space-y-4">
                     <h4 className="font-bold text-white text-xs uppercase tracking-wider border-b border-slate-850 pb-2 text-amber-500">🚚 Fulfillment Details</h4>
                     
@@ -4183,7 +4183,7 @@ export const AdminDashboard: React.FC = () => {
                       </select>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="text-slate-400 font-semibold">Weight (Grams / Kg)</label>
                         <input 
@@ -4264,7 +4264,7 @@ export const AdminDashboard: React.FC = () => {
 
               {/* TAB 6: SEO */}
               {pDrawerTab === 'seo' && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in bg-slate-950/30 p-6 rounded-2xl border border-slate-850 text-slate-300">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in bg-slate-950/30 p-4 sm:p-6 rounded-2xl border border-slate-850 text-slate-300">
                   <div className="space-y-4">
                     <h4 className="font-bold text-white text-xs uppercase tracking-wider border-b border-slate-850 pb-2 text-amber-500">🔍 Google Search Snippet (SEO)</h4>
                     
@@ -4342,7 +4342,7 @@ export const AdminDashboard: React.FC = () => {
 
               {/* TAB 7: LIVE INTERACTIVE PREVIEW */}
               {pDrawerTab === 'preview' && (
-                <div className="animate-fade-in bg-slate-950/40 p-6 rounded-2xl border border-slate-850 space-y-6">
+                <div className="animate-fade-in bg-slate-950/40 p-4 sm:p-6 rounded-2xl border border-slate-850 space-y-6">
                   <span className="text-xxs text-slate-500 uppercase font-mono tracking-wider block">Live Interactive Layout Previews</span>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -4394,7 +4394,7 @@ export const AdminDashboard: React.FC = () => {
 
                       <div className="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-2">
                         <span className="text-xxs font-bold text-slate-300 block font-mono uppercase tracking-wider">Specifications Checklist</span>
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xxs font-mono text-slate-400">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xxs font-mono text-slate-400">
                           {pSpecMaterial && <div><span className="text-slate-600">Material:</span> <span className="text-slate-300">{pSpecMaterial}</span></div>}
                           {pSpecSize && <div><span className="text-slate-600">Size:</span> <span className="text-slate-300">{pSpecSize}</span></div>}
                           {pSpecWeight && <div><span className="text-slate-600">Weight:</span> <span className="text-slate-300">{pSpecWeight}</span></div>}
@@ -4475,12 +4475,12 @@ export const AdminDashboard: React.FC = () => {
                   )}
                 </div>
 
-                <div className="flex items-center gap-3 w-full sm:w-auto">
+                <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
                   <button 
                     type="button" 
                     disabled={isSavingProduct}
                     onClick={() => setShowProductModal(false)}
-                    className="flex-1 sm:flex-none px-4 py-3 bg-slate-950 hover:bg-slate-850 text-slate-300 rounded-xl transition-all disabled:opacity-50"
+                    className="w-full sm:w-auto px-4 py-3 bg-slate-950 hover:bg-slate-850 text-slate-300 rounded-xl transition-all disabled:opacity-50"
                   >
                     Cancel
                   </button>
@@ -4488,7 +4488,7 @@ export const AdminDashboard: React.FC = () => {
                     type="button" 
                     disabled={isSavingProduct}
                     onClick={handleSaveProductAndAddAnother}
-                    className="flex-1 sm:flex-none px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2 font-bold"
+                    className="w-full sm:w-auto px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2 font-bold"
                   >
                     {isSavingProduct && <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />}
                     <span>{isSavingProduct ? 'Saving...' : 'Save & Add Another'}</span>
@@ -4496,7 +4496,7 @@ export const AdminDashboard: React.FC = () => {
                   <button 
                     type="submit" 
                     disabled={isSavingProduct}
-                    className="flex-1 sm:flex-none px-6 py-3 bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-xl transition-all shadow-lg disabled:opacity-50 flex items-center justify-center gap-2 font-bold"
+                    className="w-full sm:w-auto px-6 py-3 bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-xl transition-all shadow-lg disabled:opacity-50 flex items-center justify-center gap-2 font-bold"
                   >
                     {isSavingProduct && <Loader2 className="w-3.5 h-3.5 animate-spin text-slate-950" />}
                     <span>{isSavingProduct ? 'Saving Product...' : 'Save Specifications'}</span>
@@ -4512,9 +4512,9 @@ export const AdminDashboard: React.FC = () => {
       {/* Service Modal */}
       {showServiceModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
-          <div className="relative w-full md:max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
+          <div className="relative w-full md:max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
             <button onClick={() => setShowServiceModal(false)} className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white">✕</button>
-            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500">
+            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500 pr-8">
               {editingService ? 'Edit Catalog Service' : 'Add Studio Service'}
             </h3>
             <form onSubmit={handleSaveService} className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -4525,7 +4525,7 @@ export const AdminDashboard: React.FC = () => {
                   <input type="text" required value={sTitle} onChange={(e) => setSTitle(e.target.value)} className="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-3 text-white outline-none" placeholder="e.g. Wedding Photography" />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-slate-400 font-semibold">Service Category</label>
                     <select value={sCategory} onChange={(e) => setSCategory(e.target.value)} className="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-3 text-white outline-none">
@@ -4578,9 +4578,9 @@ export const AdminDashboard: React.FC = () => {
                 </label>
 
                 <div className="p-3 bg-slate-950 rounded-xl border border-slate-850 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <span className="text-slate-300 font-bold text-xxs uppercase tracking-wider">GST Status for Service</span>
-                    <div className="flex items-center gap-3 font-mono text-xxs">
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xxs">
                       <label className="flex items-center gap-1.5 cursor-pointer">
                         <input 
                           type="radio" 
@@ -4605,7 +4605,7 @@ export const AdminDashboard: React.FC = () => {
                   </div>
 
                   {sEnableGst && (
-                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-850 animate-fade-in">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-850 animate-fade-in">
                       <div className="space-y-1">
                         <label className="text-slate-400 font-semibold text-xxs">GST Slab %</label>
                         <select 
@@ -4651,9 +4651,9 @@ export const AdminDashboard: React.FC = () => {
       {/* Gallery Modal */}
       {showGalleryModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
-          <div className="relative w-full md:max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
+          <div className="relative w-full md:max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
             <button onClick={() => setShowGalleryModal(false)} className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white">✕</button>
-            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500">
+            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500 pr-8">
               {editingGallery ? 'Modify Portfolio Photo' : 'Upload Portfolio Photo'}
             </h3>
             <form onSubmit={handleSaveGallery} className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -4664,7 +4664,7 @@ export const AdminDashboard: React.FC = () => {
                   <input type="text" required value={gTitle} onChange={(e) => setGTitle(e.target.value)} className="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-3 text-white outline-none" placeholder="e.g. Royal Mandap Portrait" />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-slate-400 font-semibold">Portfolio Category</label>
                     <select value={gCategory} onChange={(e) => setGCategory(e.target.value)} className="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-3 text-white outline-none">
@@ -4713,15 +4713,15 @@ export const AdminDashboard: React.FC = () => {
       {/* Offer Modal */}
       {showOfferModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
-          <div className="relative w-full md:max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
+          <div className="relative w-full md:max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
             <button onClick={() => setShowOfferModal(false)} className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white">✕</button>
-            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500">
+            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500 pr-8">
               {editingOffer ? 'Edit Promotion Coupon' : 'Create Campaign Coupon'}
             </h3>
             <form onSubmit={handleSaveOffer} className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Left Column */}
               <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-slate-400 font-semibold">Coupon Title</label>
                     <input type="text" required value={oTitle} onChange={(e) => setOTitle(e.target.value)} className="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-3 text-white outline-none" placeholder="e.g. Diwali Offer" />
@@ -4768,9 +4768,9 @@ export const AdminDashboard: React.FC = () => {
       {/* Review Modal */}
       {showReviewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
-          <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
             <button onClick={() => setShowReviewModal(false)} className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white">✕</button>
-            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500">
+            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500 pr-8">
               {editingReview ? 'Respond to Client Testimonial' : 'Add Verified Client Review'}
             </h3>
             <form onSubmit={handleSaveReview} className="space-y-4">
@@ -4815,9 +4815,9 @@ export const AdminDashboard: React.FC = () => {
       {/* Blog Modal */}
       {showBlogModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
-          <div className="relative w-full md:max-w-5xl bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
+          <div className="relative w-full md:max-w-5xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 md:p-8 text-white text-xs font-sans max-h-[95vh] overflow-y-auto">
             <button onClick={() => setShowBlogModal(false)} className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white">✕</button>
-            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500">
+            <h3 className="text-sm font-bold uppercase tracking-wider mb-6 text-amber-500 pr-8">
               {editingBlog ? 'Edit Blog Article' : 'Compose Blog Article'}
             </h3>
             <form onSubmit={handleSaveBlog} className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -4828,7 +4828,7 @@ export const AdminDashboard: React.FC = () => {
                   <input type="text" required value={bTitle} onChange={(e) => setBTitle(e.target.value)} className="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-3 text-white outline-none" placeholder="e.g. Golden Hour Wedding Portrait Guide" />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-slate-400 font-semibold">Author Name</label>
                     <input type="text" required value={bAuthor} onChange={(e) => setBAuthor(e.target.value)} className="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-3 text-white outline-none" />
@@ -4879,7 +4879,7 @@ export const AdminDashboard: React.FC = () => {
        {/* Team Member Modal */}
       {showTeamModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/95 backdrop-blur-md">
-          <div className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 text-white text-xs font-sans shadow-2xl">
+          <div className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 text-white text-xs font-sans shadow-2xl max-h-[92vh] overflow-y-auto">
             <button 
               type="button" 
               onClick={() => setShowTeamModal(false)} 
@@ -4887,7 +4887,7 @@ export const AdminDashboard: React.FC = () => {
             >
               ✕
             </button>
-            <h3 className="text-sm font-extrabold text-amber-400 uppercase tracking-wider font-mono mb-4">
+            <h3 className="text-sm font-extrabold text-amber-400 uppercase tracking-wider font-mono mb-4 pr-8">
               {editingTeamMemberIndex !== null ? '✏️ Edit Studio Team Member' : '➕ Add New Team Member'}
             </h3>
             
@@ -4950,7 +4950,7 @@ export const AdminDashboard: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-2 flex gap-3">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3">
                 <button 
                   type="button" 
                   onClick={() => setShowTeamModal(false)}
@@ -4973,14 +4973,14 @@ export const AdminDashboard: React.FC = () => {
       {/* Customer Modal (Detailed History Viewer) */}
       {showCustomerModal && selectedUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
-          <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl p-6 text-white text-xs font-sans max-h-[85vh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 text-white text-xs font-sans max-h-[85vh] overflow-y-auto">
             <button onClick={() => setShowCustomerModal(false)} className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white">✕</button>
             
-            <h3 className="text-sm font-bold uppercase tracking-wider mb-4 text-amber-500 border-b border-slate-850 pb-2">
+            <h3 className="text-sm font-bold uppercase tracking-wider mb-4 text-amber-500 border-b border-slate-850 pb-2 pr-8">
               Customer activity history: {selectedUser.fullName}
             </h3>
 
-            <div className="grid grid-cols-2 gap-4 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <div>
                 <p className="text-slate-500 font-semibold uppercase text-[10px]">Client Email</p>
                 <p className="text-white text-xs font-mono">{selectedUser.email}</p>

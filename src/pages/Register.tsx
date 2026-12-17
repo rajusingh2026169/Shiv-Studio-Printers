@@ -50,13 +50,13 @@ export const Register: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#111111] min-h-[88vh] flex items-center justify-center px-4 py-16">
+    <div className="bg-[#111111] min-h-[88vh] flex items-center justify-center px-4 py-10 sm:py-16">
       <SEOHead
         title="Create Account — SHIV STUDIO"
         description="Register a SHIV STUDIO client account to track photography bookings, custom frame orders, and invoices."
         canonicalPath="/register"
       />
-      <div className="w-full max-w-lg bg-[#1A1A1A] border border-white/10 rounded-2xl p-8 space-y-6 shadow-2xl">
+      <div className="w-full max-w-lg bg-[#1A1A1A] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-6 shadow-2xl">
         <div className="text-center space-y-3">
           <Link to="/" className="inline-flex items-center justify-center">
             <img
@@ -65,7 +65,7 @@ export const Register: React.FC = () => {
               className="h-12 w-12 rounded-full object-cover border border-[#D4AF37]/40"
             />
           </Link>
-          <h1 className="font-display text-3xl font-semibold text-white tracking-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
             Client Account Registration
           </h1>
           <p className="text-xs text-neutral-400">

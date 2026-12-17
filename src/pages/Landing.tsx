@@ -957,7 +957,7 @@ export const Landing: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-[#111111] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
+          <div className="bg-[#111111] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-4">
             <h3 className="font-display text-2xl font-semibold text-white">Quick Enquiry</h3>
 
             {inqSubmittedId ? (
@@ -967,10 +967,10 @@ export const Landing: React.FC = () => {
                 <p className="text-xs text-neutral-400">
                   Our Khaga studio team has saved your request and will contact you shortly.
                 </p>
-                <div className="flex justify-center gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
                   <button
                     onClick={() => setInqSubmittedId(null)}
-                    className="px-4 py-2 bg-[#1A1A1A] border border-white/15 rounded-lg text-xs text-white"
+                    className="w-full sm:w-auto px-4 py-2.5 bg-[#1A1A1A] border border-white/15 rounded-lg text-xs text-white"
                   >
                     Send Another Enquiry
                   </button>
@@ -978,7 +978,7 @@ export const Landing: React.FC = () => {
                     href={waGeneralUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 bg-[#D4AF37] text-[#111111] font-semibold rounded-lg text-xs"
+                    className="w-full sm:w-auto px-4 py-2.5 bg-[#D4AF37] text-[#111111] font-semibold rounded-lg text-xs text-center"
                   >
                     Chat on WhatsApp
                   </a>

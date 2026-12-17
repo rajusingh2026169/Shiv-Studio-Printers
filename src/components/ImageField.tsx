@@ -567,17 +567,17 @@ export const ImageField: React.FC<ImageFieldProps> = ({
         </div>
       ) : (
         <form onSubmit={handleUrlSubmit} className="space-y-2">
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <input
               type="text"
               placeholder="Paste absolute external image URL..."
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
-              className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
+              className="flex-1 min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500"
             />
             <button
               type="submit"
-              className="px-4 bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xxs uppercase tracking-wider rounded-xl transition-all border border-slate-700"
+              className="w-full sm:w-auto px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xxs uppercase tracking-wider rounded-xl transition-all border border-slate-700 shrink-0"
             >
               Apply
             </button>

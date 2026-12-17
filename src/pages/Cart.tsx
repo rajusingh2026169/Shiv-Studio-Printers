@@ -777,7 +777,7 @@ export const Cart: React.FC<CartProps> = ({
             {/* Left side: Cart List + Design Upload */}
             <div className="lg:col-span-2 space-y-8">
               {/* Cart items list */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden p-6 space-y-4 shadow-xl">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden p-4 sm:p-6 space-y-4 shadow-xl">
                 <h2 className="text-base font-bold text-white uppercase tracking-wide border-b border-slate-800 pb-3">
                   Cart Items ({cart.reduce((s, i) => s + i.quantity, 0)})
                 </h2>
@@ -834,7 +834,7 @@ export const Cart: React.FC<CartProps> = ({
                           </div>
 
                           {/* Quantity triggers */}
-                          <div className="flex items-center justify-between sm:justify-end gap-6">
+                          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-6">
                             {item.isDigital ? (
                               <span className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xxs font-mono text-emerald-400 font-semibold">
                                 Digital (Qty: 1)
@@ -913,7 +913,7 @@ export const Cart: React.FC<CartProps> = ({
               </div>
 
               {/* High-Fidelity Custom Online File Upload Module */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xl">
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-white uppercase tracking-wide">
                     Online File Upload Center
@@ -928,7 +928,7 @@ export const Cart: React.FC<CartProps> = ({
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
                   onDrop={handleDrop}
-                  className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${
+                  className={`border-2 border-dashed rounded-xl p-5 sm:p-8 text-center cursor-pointer transition-all ${
                     dragOver 
                       ? 'border-amber-500 bg-amber-500/5' 
                       : 'border-slate-850 hover:border-slate-700 bg-slate-950/50'
@@ -1106,7 +1106,7 @@ export const Cart: React.FC<CartProps> = ({
             {/* Right side: Summary + Address Billing Form */}
             <div className="space-y-8">
               {/* Order summary calculations */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl text-xs sm:text-sm">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xl text-xs sm:text-sm">
                 <h3 className="text-base font-bold text-white uppercase tracking-wide border-b border-slate-800 pb-3">
                   Order Summary
                 </h3>
@@ -1211,19 +1211,19 @@ export const Cart: React.FC<CartProps> = ({
                       </button>
                     </div>
                   ) : (
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         type="text"
                         value={couponCode}
                         onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                         placeholder="ENTER COUPON CODE"
-                        className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-amber-400 font-mono font-bold outline-none focus:border-amber-500 w-full uppercase"
+                        className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2.5 text-xs text-amber-400 font-mono font-bold outline-none focus:border-amber-500 w-full min-w-0 uppercase"
                       />
                       <button
                         type="button"
                         onClick={handleApplyCoupon}
                         disabled={isValidatingCoupon}
-                        className="px-4 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-lg font-bold text-xs flex items-center gap-1 transition-all disabled:opacity-50"
+                        className="w-full sm:w-auto px-4 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-lg font-bold text-xs flex items-center justify-center gap-1 transition-all disabled:opacity-50 shrink-0"
                       >
                         {isValidatingCoupon ? (
                           <span className="animate-spin inline-block h-3.5 w-3.5 border-2 border-slate-950 border-t-transparent rounded-full" />
@@ -1239,7 +1239,7 @@ export const Cart: React.FC<CartProps> = ({
               </div>
 
               {/* Billing Delivery Address form */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xl">
                 <h3 className="text-base font-bold text-white uppercase tracking-wide border-b border-slate-800 pb-3">
                   Billing & Delivery
                 </h3>

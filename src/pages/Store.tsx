@@ -367,7 +367,7 @@ export const Store: React.FC<StoreProps> = ({ onAddToCart, onToggleWishlist, wis
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
-            <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 md:p-8 text-white max-h-[90vh] overflow-y-auto">
+            <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-4 sm:p-6 md:p-8 text-white max-h-[90vh] overflow-y-auto">
               <button 
                 onClick={() => setSelectedProduct(null)}
                 className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
@@ -526,7 +526,7 @@ export const Store: React.FC<StoreProps> = ({ onAddToCart, onToggleWishlist, wis
                         </select>
 
                         {/* Quick-Click Size Options Grid */}
-                        <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
                           {activeVariants.map((variant) => {
                             const isSelected = selectedVariant?.id === variant.id;
                             const variantPrice = variant.discountPrice || variant.price;

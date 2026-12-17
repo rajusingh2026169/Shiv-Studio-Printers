@@ -584,13 +584,13 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({
           )}
 
           {/* Action Footer */}
-          <div className="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-slate-800 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
             {onCancel && (
               <button
                 type="button"
                 disabled={isUploading}
                 onClick={onCancel}
-                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-slate-700 transition-colors disabled:opacity-50"
+                className="w-full sm:w-auto px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-slate-700 transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -600,7 +600,7 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({
               type="button"
               disabled={isUploading || (!selectedVideoFile && !editingVideo?.videoUrl)}
               onClick={handleStartSave}
-              className="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition-all disabled:opacity-50 flex items-center gap-2"
+              className="w-full sm:w-auto px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {isUploading ? (
                 <>

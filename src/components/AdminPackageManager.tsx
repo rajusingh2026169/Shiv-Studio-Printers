@@ -448,16 +448,16 @@ export const AdminPackageManager: React.FC<AdminPackageManagerProps> = ({ onTrig
       {/* Package Add/Edit Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="relative w-full max-w-4xl bg-[#1A1A1A] border border-white/15 rounded-3xl p-6 md:p-8 text-white max-h-[92vh] overflow-y-auto shadow-2xl">
+          <div className="relative w-full max-w-4xl bg-[#1A1A1A] border border-white/15 rounded-3xl p-4 sm:p-6 md:p-8 text-white max-h-[92vh] overflow-y-auto shadow-2xl">
             <button
               type="button"
               onClick={() => setShowModal(false)}
-              className="absolute top-5 right-5 p-2 text-neutral-400 hover:text-white rounded-lg bg-[#111111]"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 text-neutral-400 hover:text-white rounded-lg bg-[#111111]"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <h3 className="text-base font-bold text-[#D4AF37] uppercase tracking-wider font-mono mb-6">
+            <h3 className="text-sm sm:text-base font-bold text-[#D4AF37] uppercase tracking-wider font-mono mb-6 pr-10">
               {editingPkg ? `Edit Package: ${editingPkg.name}` : 'Create New Photography Package'}
             </h3>
 
@@ -482,7 +482,7 @@ export const AdminPackageManager: React.FC<AdminPackageManagerProps> = ({ onTrig
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-neutral-300 font-semibold">Package Category *</label>
                     <select
@@ -511,7 +511,7 @@ export const AdminPackageManager: React.FC<AdminPackageManagerProps> = ({ onTrig
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-neutral-300 font-semibold">Duration</label>
                     <input
@@ -535,7 +535,7 @@ export const AdminPackageManager: React.FC<AdminPackageManagerProps> = ({ onTrig
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-neutral-300 font-semibold">Edited Photos Count</label>
                     <input
@@ -638,18 +638,18 @@ export const AdminPackageManager: React.FC<AdminPackageManagerProps> = ({ onTrig
                 </div>
               </div>
 
-              <div className="md:col-span-2 flex justify-end gap-3 pt-4 border-t border-white/10">
+              <div className="md:col-span-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-4 border-t border-white/10">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-5 py-3 bg-[#111111] border border-white/15 text-neutral-300 font-bold rounded-xl"
+                  className="w-full sm:w-auto px-5 py-3 bg-[#111111] border border-white/15 text-neutral-300 font-bold rounded-xl"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-3 bg-[#D4AF37] hover:bg-[#c5a028] text-[#111111] font-extrabold rounded-xl flex items-center gap-2 disabled:opacity-60"
+                  className="w-full sm:w-auto px-6 py-3 bg-[#D4AF37] hover:bg-[#c5a028] text-[#111111] font-extrabold rounded-xl flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{saving ? 'Saving...' : editingPkg ? 'Update Package' : 'Create Package'}</span>

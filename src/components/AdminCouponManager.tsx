@@ -706,19 +706,19 @@ export const AdminCouponManager: React.FC<AdminCouponManagerProps> = ({
       {/* CREATE / EDIT COUPON MODAL */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-3xl bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 text-white text-xs font-sans max-h-[92vh] overflow-y-auto shadow-2xl">
+          <div className="relative w-full max-w-3xl bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 md:p-8 text-white text-xs font-sans max-h-[92vh] overflow-y-auto shadow-2xl">
             
             <button 
               onClick={() => setShowModal(false)} 
-              className="absolute top-5 right-5 p-2 text-slate-400 hover:text-white rounded-full bg-slate-800/50 hover:bg-slate-800 transition-colors"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 text-slate-400 hover:text-white rounded-full bg-slate-800/50 hover:bg-slate-800 transition-colors"
             >
               ✕
             </button>
 
-            <div className="flex items-center gap-2.5 mb-6">
-              <Ticket className="h-6 w-6 text-amber-400" />
+            <div className="flex items-center gap-2.5 mb-6 pr-8">
+              <Ticket className="h-6 w-6 text-amber-400 shrink-0" />
               <div>
-                <h3 className="text-base font-bold text-white uppercase tracking-wider">
+                <h3 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider">
                   {editingCoupon ? 'Edit Dynamic Coupon Spec' : 'Create New Dynamic Coupon'}
                 </h3>
                 <p className="text-xxs text-slate-400">Configure discount logic, eligibility criteria, and usage thresholds.</p>
@@ -728,7 +728,7 @@ export const AdminCouponManager: React.FC<AdminCouponManagerProps> = ({
             <form onSubmit={handleSaveCoupon} className="space-y-6">
               
               {/* Section 1: Basic Identity */}
-              <div className="bg-slate-950 p-4 rounded-2xl border border-slate-850 space-y-4">
+              <div className="bg-slate-950 p-3.5 sm:p-4 rounded-2xl border border-slate-850 space-y-4">
                 <h4 className="text-xxs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Tag className="h-3.5 w-3.5" />
                   <span>1. Coupon Details & Code</span>
@@ -773,7 +773,7 @@ export const AdminCouponManager: React.FC<AdminCouponManagerProps> = ({
               </div>
 
               {/* Section 2: Discount & Pricing Limits */}
-              <div className="bg-slate-950 p-4 rounded-2xl border border-slate-850 space-y-4">
+              <div className="bg-slate-950 p-3.5 sm:p-4 rounded-2xl border border-slate-850 space-y-4">
                 <h4 className="text-xxs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                   <DollarSign className="h-3.5 w-3.5" />
                   <span>2. Discount Type & Value Rules</span>
@@ -836,7 +836,7 @@ export const AdminCouponManager: React.FC<AdminCouponManagerProps> = ({
               </div>
 
               {/* Section 3: Target Applicability */}
-              <div className="bg-slate-950 p-4 rounded-2xl border border-slate-850 space-y-4">
+              <div className="bg-slate-950 p-3.5 sm:p-4 rounded-2xl border border-slate-850 space-y-4">
                 <h4 className="text-xxs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Layers className="h-3.5 w-3.5" />
                   <span>3. Applicable On Scope</span>
@@ -861,7 +861,7 @@ export const AdminCouponManager: React.FC<AdminCouponManagerProps> = ({
                 {formApplicableOn === 'CATEGORIES' && (
                   <div className="space-y-2 pt-2">
                     <label className="text-slate-400 font-semibold">Select Eligible Categories:</label>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-36 overflow-y-auto p-3 bg-slate-900 rounded-xl border border-slate-800">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-36 overflow-y-auto p-3 bg-slate-900 rounded-xl border border-slate-800">
                       {availableCategories.map((cat) => {
                         const checked = formApplicableCategoryIds.includes(cat);
                         return (
@@ -917,7 +917,7 @@ export const AdminCouponManager: React.FC<AdminCouponManagerProps> = ({
               </div>
 
               {/* Section 4: Validity & Usage Limits */}
-              <div className="bg-slate-950 p-4 rounded-2xl border border-slate-850 space-y-4">
+              <div className="bg-slate-950 p-3.5 sm:p-4 rounded-2xl border border-slate-850 space-y-4">
                 <h4 className="text-xxs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5" />
                   <span>4. Validity Period & Limits</span>
@@ -975,7 +975,7 @@ export const AdminCouponManager: React.FC<AdminCouponManagerProps> = ({
               </div>
 
               {/* Section 5: Smart Constraints & Advanced Toggles */}
-              <div className="bg-slate-950 p-4 rounded-2xl border border-slate-850 space-y-4">
+              <div className="bg-slate-950 p-3.5 sm:p-4 rounded-2xl border border-slate-850 space-y-4">
                 <h4 className="text-xxs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Users className="h-3.5 w-3.5" />
                   <span>5. Advanced Customer Constraints</span>
@@ -1037,18 +1037,18 @@ export const AdminCouponManager: React.FC<AdminCouponManagerProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-5 py-3 bg-slate-800 hover:bg-slate-750 text-slate-300 font-bold rounded-xl"
+                  className="w-full sm:w-auto px-5 py-3 bg-slate-800 hover:bg-slate-750 text-slate-300 font-bold rounded-xl"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-3 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black rounded-xl uppercase tracking-wider flex items-center gap-2"
+                  className="w-full sm:w-auto px-6 py-3 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black rounded-xl uppercase tracking-wider flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>

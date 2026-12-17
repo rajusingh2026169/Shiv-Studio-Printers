@@ -193,10 +193,10 @@ export const BookingPage: React.FC = () => {
         </div>
 
         {successBooking ? (
-          <div className="bg-[#1A1A1A] border border-[#D4AF37]/40 rounded-2xl p-8 sm:p-10 text-center space-y-6">
+          <div className="bg-[#1A1A1A] border border-[#D4AF37]/40 rounded-2xl p-5 sm:p-10 text-center space-y-6">
             <CheckCircle className="h-14 w-14 text-[#D4AF37] mx-auto" />
             <div className="space-y-2">
-              <h2 className="font-display text-3xl font-semibold text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">
                 Booking Request Recorded
               </h2>
               <p className="text-xs sm:text-sm text-neutral-300">
@@ -205,7 +205,7 @@ export const BookingPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#111111] border border-white/10 p-5 rounded-xl max-w-lg mx-auto grid grid-cols-2 gap-4 text-xs text-left">
+            <div className="bg-[#111111] border border-white/10 p-4 sm:p-5 rounded-xl max-w-lg mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-left">
               <div>
                 <p className="text-neutral-500 uppercase tracking-wider">Service / Package</p>
                 <p className="font-semibold text-white mt-1">{successBooking.serviceTitle}</p>
@@ -226,7 +226,7 @@ export const BookingPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 pt-2">
               <a
                 href={buildWhatsAppUrl(
                   whatsappStudio,
@@ -234,20 +234,20 @@ export const BookingPage: React.FC = () => {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 bg-[#D4AF37] hover:bg-[#E5C158] text-[#111111] font-semibold text-xs uppercase tracking-wider rounded-lg inline-flex items-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 bg-[#D4AF37] hover:bg-[#E5C158] text-[#111111] font-semibold text-xs uppercase tracking-wider rounded-lg inline-flex items-center justify-center gap-2"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Confirm via WhatsApp</span>
               </a>
               <Link
                 to="/track-order"
-                className="px-6 py-3 bg-[#111111] border border-white/15 hover:bg-white/10 text-white font-semibold text-xs rounded-lg"
+                className="w-full sm:w-auto px-6 py-3 bg-[#111111] border border-white/15 hover:bg-white/10 text-white font-semibold text-xs rounded-lg text-center"
               >
                 Track Booking Status
               </Link>
               <button
                 onClick={() => setSuccessBooking(null)}
-                className="px-6 py-3 text-xs text-neutral-400 hover:text-white"
+                className="w-full sm:w-auto px-6 py-3 text-xs text-neutral-400 hover:text-white"
               >
                 New Booking
               </button>
@@ -255,7 +255,7 @@ export const BookingPage: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 bg-[#1A1A1A] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-2 bg-[#1A1A1A] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-6">
               <h2 className="font-display text-2xl font-semibold text-white border-b border-white/10 pb-3">
                 Event &amp; Contact Details
               </h2>

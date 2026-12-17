@@ -1222,23 +1222,23 @@ export const AdminWeddingCardManager: React.FC = () => {
       {showModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl my-8">
-            <div className="p-6 bg-slate-950 border-b border-slate-800 flex justify-between items-center">
-              <div className="flex items-center space-x-2">
-                <Sparkles className="h-5 w-5 text-amber-500" />
-                <h3 className="text-lg font-bold text-white">
+            <div className="p-4 sm:p-6 bg-slate-950 border-b border-slate-800 flex justify-between items-center gap-3">
+              <div className="flex items-center space-x-2 min-w-0">
+                <Sparkles className="h-5 w-5 text-amber-500 shrink-0" />
+                <h3 className="text-base sm:text-lg font-bold text-white truncate">
                   {editingCard ? `Edit Card (${editingCard.designCode})` : 'Add New Wedding Card / Digital Invite'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveCard} className="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+            <form onSubmit={handleSaveCard} className="p-4 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xxs font-mono uppercase text-slate-400 mb-1">Product / Design Code *</label>
@@ -1314,7 +1314,7 @@ export const AdminWeddingCardManager: React.FC = () => {
               </div>
 
               {/* Dynamic Charges & Production */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
                 <div>
                   <label className="block text-[10px] font-mono uppercase text-amber-400 mb-1">Min Order Qty</label>
                   <input
@@ -1551,15 +1551,15 @@ export const AdminWeddingCardManager: React.FC = () => {
                       <Film className="h-3.5 w-3.5 text-amber-400" />
                       <span>Sample Invitation Video URL / Upload MP4</span>
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         type="text"
                         value={videoUrl}
                         onChange={(e) => setVideoUrl(e.target.value)}
                         placeholder="https://...mp4"
-                        className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 outline-none"
+                        className="flex-1 min-w-0 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 outline-none"
                       />
-                      <label className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold rounded-xl text-xs cursor-pointer shrink-0">
+                      <label className="w-full sm:w-auto px-3 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold rounded-xl text-xs cursor-pointer shrink-0 text-center">
                         {uploadingSampleVideo ? 'Uploading...' : 'Upload Video'}
                         <input type="file" accept="video/*" className="hidden" onChange={handleSampleVideoUpload} />
                       </label>
@@ -1579,7 +1579,7 @@ export const AdminWeddingCardManager: React.FC = () => {
                 />
               </div>
 
-              <div className="flex items-center space-x-6 pt-1">
+              <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1">
                 <label className="flex items-center space-x-2 cursor-pointer">
                   <input
                     type="checkbox"
@@ -1601,17 +1601,17 @@ export const AdminWeddingCardManager: React.FC = () => {
                 </label>
               </div>
 
-              <div className="pt-4 flex justify-end space-x-3 border-t border-slate-800">
+              <div className="pt-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 border-t border-slate-800">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold"
+                  className="w-full sm:w-auto px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs shadow-lg shadow-amber-500/20"
+                  className="w-full sm:w-auto px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs shadow-lg shadow-amber-500/20"
                 >
                   {editingCard ? 'Update Wedding Card' : 'Save Wedding Card'}
                 </button>
@@ -1625,23 +1625,23 @@ export const AdminWeddingCardManager: React.FC = () => {
       {selectedOrderForProof && (
         <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl my-8">
-            <div className="p-6 bg-slate-950 border-b border-slate-800 flex justify-between items-center">
-              <div>
+            <div className="p-4 sm:p-6 bg-slate-950 border-b border-slate-800 flex justify-between items-center gap-3">
+              <div className="min-w-0">
                 <span className="text-[10px] font-mono uppercase text-amber-400">Wedding Card Order Atelier</span>
-                <h3 className="text-lg font-bold text-white">
+                <h3 className="text-base sm:text-lg font-bold text-white truncate">
                   Order #{selectedOrderForProof.id} — {selectedOrderForProof.customerName}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedOrderForProof(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-6 max-h-[82vh] overflow-y-auto text-xs">
+            <div className="p-4 sm:p-6 space-y-6 max-h-[82vh] overflow-y-auto text-xs">
               {/* Customer Customization Sheet */}
               {selectedOrderForProof.weddingCardCustomization ? (
                 <div className="bg-slate-950 border border-amber-500/25 rounded-2xl p-5 space-y-3">
@@ -1782,25 +1782,25 @@ export const AdminWeddingCardManager: React.FC = () => {
               )}
 
               {/* Upload New Proof Form */}
-              <form onSubmit={handleSubmitNewProof} className="bg-slate-950 border border-amber-500/30 rounded-2xl p-5 space-y-4">
+              <form onSubmit={handleSubmitNewProof} className="bg-slate-950 border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
                 <h4 className="font-bold text-amber-400 uppercase font-mono text-xs flex items-center gap-1.5">
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4 shrink-0" />
                   <span>Upload Digital Proof v{(selectedOrderForProof.proofVersions?.length || 0) + 1} for Customer Approval</span>
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="sm:col-span-2">
                     <label className="block text-[10px] font-mono uppercase text-slate-400 mb-1">Upload Proof (Image / PDF / Video) or Paste URL</label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         type="text"
                         required
                         value={proofUrlInput}
                         onChange={(e) => setProofUrlInput(e.target.value)}
                         placeholder="https://... proof URL"
-                        className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 outline-none"
+                        className="flex-1 min-w-0 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 outline-none"
                       />
-                      <label className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold rounded-xl text-xs cursor-pointer shrink-0">
+                      <label className="w-full sm:w-auto px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold rounded-xl text-xs cursor-pointer shrink-0 text-center">
                         {uploadingProofFile ? 'Uploading...' : 'Choose File'}
                         <input
                           type="file"
@@ -1840,7 +1840,7 @@ export const AdminWeddingCardManager: React.FC = () => {
                   <button
                     type="submit"
                     disabled={submittingProof || uploadingProofFile}
-                    className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold rounded-xl text-xs uppercase tracking-wider"
+                    className="w-full sm:w-auto px-5 py-2.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold rounded-xl text-xs uppercase tracking-wider"
                   >
                     {submittingProof ? 'Sending Proof...' : 'Publish Proof to Customer Portal'}
                   </button>
@@ -1848,21 +1848,21 @@ export const AdminWeddingCardManager: React.FC = () => {
               </form>
 
               {/* Final Digital Invitation Deliverable Section */}
-              <div className="bg-emerald-500/5 border border-emerald-500/25 rounded-2xl p-5 space-y-3">
+              <div className="bg-emerald-500/5 border border-emerald-500/25 rounded-2xl p-4 sm:p-5 space-y-3">
                 <h4 className="font-bold text-emerald-400 uppercase font-mono text-xs flex items-center gap-1.5">
-                  <Download className="h-4 w-4" />
+                  <Download className="h-4 w-4 shrink-0" />
                   <span>Final Approved Digital Invitation Deliverable (WhatsApp / HD PDF / Video)</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="sm:col-span-2 flex gap-2">
+                  <div className="sm:col-span-2 flex flex-col sm:flex-row gap-2">
                     <input
                       type="text"
                       value={digitalDeliverableUrlInput}
                       onChange={(e) => setDigitalDeliverableUrlInput(e.target.value)}
                       placeholder="Final downloadable digital invitation file URL"
-                      className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:border-emerald-500 outline-none"
+                      className="flex-1 min-w-0 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:border-emerald-500 outline-none"
                     />
-                    <label className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold rounded-xl text-xs cursor-pointer shrink-0">
+                    <label className="w-full sm:w-auto px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold rounded-xl text-xs cursor-pointer shrink-0 text-center">
                       {uploadingDeliverable ? 'Uploading...' : 'Upload Final File'}
                       <input type="file" accept="image/*,.pdf,video/*,.zip" className="hidden" onChange={handleDeliverableUpload} />
                     </label>
@@ -1880,7 +1880,7 @@ export const AdminWeddingCardManager: React.FC = () => {
                     type="button"
                     disabled={submittingProof || uploadingDeliverable || !digitalDeliverableUrlInput.trim()}
                     onClick={handleSaveDigitalDeliverable}
-                    className="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold rounded-xl text-xs uppercase tracking-wider"
+                    className="w-full sm:w-auto px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold rounded-xl text-xs uppercase tracking-wider"
                   >
                     Save Final Digital Download for Customer
                   </button>

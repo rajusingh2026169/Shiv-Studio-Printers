@@ -75,7 +75,7 @@ export const AdminProfilePanel: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#1A1A1A] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 text-xs font-sans">
+    <div className="bg-[#1A1A1A] border border-white/10 rounded-3xl p-4 sm:p-6 md:p-8 space-y-6 text-xs font-sans">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-4">
         <div>
           <h3 className="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">

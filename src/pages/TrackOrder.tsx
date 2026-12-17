@@ -161,7 +161,7 @@ export const TrackOrder: React.FC = () => {
         </div>
 
         {/* Tracking Search Panel */}
-        <form onSubmit={handleTrackSubmit} className="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
+        <form onSubmit={handleTrackSubmit} className="bg-slate-900 border border-slate-800 p-4 sm:p-6 rounded-3xl shadow-xl space-y-4">
           <div className="relative">
             <Search className="absolute left-4 top-4 h-5 w-5 text-slate-500" />
             <input
@@ -189,16 +189,16 @@ export const TrackOrder: React.FC = () => {
             <p className="text-xs text-neutral-400 max-w-md mx-auto">
               To protect client phone numbers, addresses, and uploaded photos, please sign in with your SHIV STUDIO client account or contact us on WhatsApp with your Order/Booking ID.
             </p>
-            <div className="pt-2 flex justify-center gap-3">
+            <div className="pt-2 flex flex-col sm:flex-row justify-center gap-3">
               <Link
                 to="/login"
-                className="px-5 py-2.5 bg-[#D4AF37] hover:bg-[#E5C158] text-[#111111] font-semibold rounded-xl text-xs uppercase tracking-wider"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[#D4AF37] hover:bg-[#E5C158] text-[#111111] font-semibold rounded-xl text-xs uppercase tracking-wider text-center"
               >
                 Sign In to Track
               </Link>
               <Link
                 to="/contact"
-                className="px-5 py-2.5 bg-white/5 border border-white/15 hover:border-[#D4AF37] text-white font-semibold rounded-xl text-xs uppercase tracking-wider"
+                className="w-full sm:w-auto px-5 py-2.5 bg-white/5 border border-white/15 hover:border-[#D4AF37] text-white font-semibold rounded-xl text-xs uppercase tracking-wider text-center"
               >
                 Contact Studio
               </Link>
@@ -227,7 +227,7 @@ export const TrackOrder: React.FC = () => {
               );
 
               return (
-                <div key={order.id} className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
+                <div key={order.id} className="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-8 space-y-6 shadow-xl">
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-4">
                     <div>
                       <span className="text-xxs text-slate-500 font-mono uppercase">ORDER ID:</span>
@@ -258,31 +258,33 @@ export const TrackOrder: React.FC = () => {
                     <p className="text-xxs text-slate-500 font-bold uppercase tracking-wider">Manufacturing Queue status</p>
 
                     {/* Step Indicators */}
-                    <div className="flex justify-between items-center text-center relative pt-4">
-                      {/* Background Progress Bar Line */}
-                      <div className="absolute top-7 left-6 right-6 h-1 bg-slate-800 z-0"></div>
-                      <div
-                        className="absolute top-7 left-6 h-1 bg-amber-500 z-0 transition-all duration-300"
-                        style={{ width: `${(Math.max(0, getStepIndex(order.status)) / (orderSteps.length - 1)) * 100}%` }}
-                      ></div>
+                    <div className="overflow-x-auto pb-2 scrollbar-none">
+                      <div className="flex justify-between items-center text-center relative pt-4 min-w-[480px]">
+                        {/* Background Progress Bar Line */}
+                        <div className="absolute top-7 left-6 right-6 h-1 bg-slate-800 z-0"></div>
+                        <div
+                          className="absolute top-7 left-6 h-1 bg-amber-500 z-0 transition-all duration-300"
+                          style={{ width: `${(Math.max(0, getStepIndex(order.status)) / (orderSteps.length - 1)) * 100}%` }}
+                        ></div>
 
-                      {orderSteps.map((step, idx) => {
-                        const isActive = getStepIndex(order.status) >= idx;
-                        return (
-                          <div key={step} className="relative z-10 flex flex-col items-center flex-1">
-                            <div className={`h-6 w-6 rounded-full border-2 flex items-center justify-center text-xxs font-bold ${
-                              isActive
-                                ? 'bg-amber-500 border-amber-400 text-slate-950'
-                                : 'bg-slate-950 border-slate-800 text-slate-500'
-                            }`}>
-                              {idx + 1}
+                        {orderSteps.map((step, idx) => {
+                          const isActive = getStepIndex(order.status) >= idx;
+                          return (
+                            <div key={step} className="relative z-10 flex flex-col items-center flex-1">
+                              <div className={`h-6 w-6 rounded-full border-2 flex items-center justify-center text-xxs font-bold ${
+                                isActive
+                                  ? 'bg-amber-500 border-amber-400 text-slate-950'
+                                  : 'bg-slate-950 border-slate-800 text-slate-500'
+                              }`}>
+                                {idx + 1}
+                              </div>
+                              <span className={`text-xxs mt-2 font-semibold block ${isActive ? 'text-white' : 'text-slate-600'}`}>
+                                {step}
+                              </span>
                             </div>
-                            <span className={`text-xxs mt-2 font-semibold block ${isActive ? 'text-white' : 'text-slate-600'}`}>
-                              {step}
-                            </span>
-                          </div>
-                        );
-                      })}
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
 
@@ -345,7 +347,7 @@ export const TrackOrder: React.FC = () => {
             </h3>
 
             {bookingResults.map((booking) => (
-              <div key={booking.id} className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
+              <div key={booking.id} className="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-8 space-y-6 shadow-xl">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-4">
                   <div>
                     <span className="text-xxs text-slate-500 font-mono uppercase">BOOKING ID:</span>
@@ -372,7 +374,7 @@ export const TrackOrder: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="bg-slate-950 p-5 rounded-2xl grid grid-cols-2 md:grid-cols-4 gap-6 text-xs font-sans text-slate-400">
+                <div className="bg-slate-950 p-4 sm:p-5 rounded-2xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-xs font-sans text-slate-400">
                   <div>
                     <p className="text-slate-500 font-semibold uppercase tracking-wider font-mono">Date & Hour</p>
                     <p className="font-bold text-white mt-1.5">{booking.date}</p>

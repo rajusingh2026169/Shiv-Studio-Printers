@@ -433,9 +433,9 @@ export const AdminOfferBannerManager: React.FC = () => {
           <div className="relative max-w-3xl w-full max-h-[92vh] flex flex-col bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-auto">
             
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4 shrink-0 bg-slate-900">
-              <h3 className="text-base font-bold text-white flex items-center space-x-2">
-                <Gift className="h-5 w-5 text-amber-400" />
+            <div className="flex items-center justify-between border-b border-slate-800 px-4 sm:px-6 py-3.5 sm:py-4 shrink-0 bg-slate-900">
+              <h3 className="text-sm sm:text-base font-bold text-white flex items-center space-x-2">
+                <Gift className="h-5 w-5 text-amber-400 shrink-0" />
                 <span>{editingBanner.id ? 'Edit Offer Banner' : 'Create Offer Banner'}</span>
               </h3>
               <button
@@ -449,7 +449,7 @@ export const AdminOfferBannerManager: React.FC = () => {
 
             {/* Modal Scrollable Body Form */}
             <form onSubmit={handleSave} className="flex flex-col flex-1 overflow-hidden">
-              <div className="p-6 overflow-y-auto max-h-[calc(88vh-130px)] space-y-5">
+              <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(88vh-130px)] space-y-5">
                 
                 {/* Title & Subtitle */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -668,18 +668,18 @@ export const AdminOfferBannerManager: React.FC = () => {
               </div>
 
               {/* Fixed Footer Actions */}
-              <div className="px-6 py-4 border-t border-slate-800 bg-slate-900 flex items-center justify-end space-x-3 shrink-0">
+              <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-slate-800 bg-slate-900 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowEditModal(false)}
-                  className="px-5 py-2.5 bg-slate-800 hover:bg-slate-750 text-slate-300 font-bold rounded-xl text-xs transition-colors"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-slate-800 hover:bg-slate-750 text-slate-300 font-bold rounded-xl text-xs transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-xs shadow-lg transition-all"
+                  className="w-full sm:w-auto px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-xs shadow-lg transition-all"
                 >
                   {saving ? 'Saving...' : 'Save Offer Banner'}
                 </button>
@@ -691,11 +691,11 @@ export const AdminOfferBannerManager: React.FC = () => {
 
       {/* PREVIEW MODAL */}
       {showPreviewModal && previewBanner && (
-        <div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 backdrop-blur-md overflow-y-auto">
-          <div className="relative max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-6 shadow-2xl my-8">
+        <div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-3 sm:p-4 backdrop-blur-md overflow-y-auto">
+          <div className="relative max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 space-y-6 shadow-2xl my-8">
             
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center space-x-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <h3 className="text-sm font-bold text-white flex items-center space-x-2">
                   <Eye className="h-4 w-4 text-amber-400" />
                   <span>Banner Live Preview</span>
@@ -768,7 +768,7 @@ export const AdminOfferBannerManager: React.FC = () => {
                   <p className="text-slate-300 text-xs line-clamp-2">{previewBanner.description}</p>
                 </div>
 
-                <div className="relative z-10 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                <div className="relative z-10 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
                   <div className="text-xxs text-amber-400 font-mono">
                     Ends: {new Date(previewBanner.validUntil).toLocaleDateString()}
                   </div>

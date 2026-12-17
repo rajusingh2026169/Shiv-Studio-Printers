@@ -108,7 +108,7 @@ export const Contact: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           {/* Contact Form */}
-          <div className="bg-[#1A1A1A] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="bg-[#1A1A1A] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-6">
             <h2 className="font-display text-2xl font-semibold text-white border-b border-white/10 pb-3">
               Send an Enquiry
             </h2>
@@ -222,7 +222,7 @@ export const Contact: React.FC = () => {
 
           {/* Location & Map */}
           <div className="space-y-6 text-xs sm:text-sm">
-            <div className="bg-[#1A1A1A] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-5">
+            <div className="bg-[#1A1A1A] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-5">
               <h2 className="font-display text-2xl font-semibold text-white border-b border-white/10 pb-3">
                 Studio Details
               </h2>
@@ -276,7 +276,7 @@ export const Contact: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 grid grid-cols-2 gap-3">
+              <div className="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
                   href={buildWhatsAppUrl(
                     settings.whatsappNumber,
