@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Play, Clock, Eye, Calendar, Film } from 'lucide-react';
 import { VideoItem } from '../types';
-import { generateVideoThumbnailBlob } from '../utils/videoUtils';
+import { generateVideoThumbnailBlob, parseExternalVideoUrl } from '../utils/videoUtils';
 import { STUDIO_IMAGES } from '../assets/studioAssets';
 import { isFsMediaUrl, resolveFsMediaObjectUrl } from '../utils/firestoreMediaStore';
 
@@ -22,10 +22,14 @@ export const VideoCard: React.FC<VideoCardProps> = ({
   onDelete,
   showAdminControls = false
 }) => {
+  const externalInfo = parseExternalVideoUrl(video.videoUrl);
+  const isEmbedProvider = Boolean(externalInfo && externalInfo.embedUrl);
+
   const [thumbSrc, setThumbSrc] = useState<string>(() => {
     const raw = video.thumbnailUrl?.trim() || '';
-    if (!raw || isFsMediaUrl(raw)) return STOCK_THUMB_FALLBACK;
-    return raw;
+    if (raw && !isFsMediaUrl(raw)) return raw;
+    if (externalInfo?.suggestedThumbnailUrl) return externalInfo.suggestedThumbnailUrl;
+    return STOCK_THUMB_FALLBACK;
   });
   const [isThumbLoaded, setIsThumbLoaded] = useState<boolean>(false);
 
@@ -38,11 +42,13 @@ export const VideoCard: React.FC<VideoCardProps> = ({
           if (active && objUrl) setThumbSrc(objUrl);
         })
         .catch(() => {
-          if (active) setThumbSrc(STOCK_THUMB_FALLBACK);
+          if (active) setThumbSrc(externalInfo?.suggestedThumbnailUrl || STOCK_THUMB_FALLBACK);
         });
     } else if (src) {
       setThumbSrc(src);
-    } else if (video.videoUrl) {
+    } else if (externalInfo?.suggestedThumbnailUrl) {
+      setThumbSrc(externalInfo.suggestedThumbnailUrl);
+    } else if (video.videoUrl && !isEmbedProvider) {
       const loadFrameFromVideo = async () => {
         const sourceUrl = isFsMediaUrl(video.videoUrl)
           ? await resolveFsMediaObjectUrl(video.videoUrl)
@@ -62,7 +68,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
     return () => {
       active = false;
     };
-  }, [video.thumbnailUrl, video.videoUrl, video.title]);
+  }, [video.thumbnailUrl, video.videoUrl, video.title, isEmbedProvider, externalInfo?.suggestedThumbnailUrl]);
 
   const handlePlayClick = () => {
     console.log(`[Video System] video URL loaded: ${video.videoUrl}`);
@@ -94,7 +100,15 @@ export const VideoCard: React.FC<VideoCardProps> = ({
             console.log(`[Video System] thumbnail loaded: ${thumbSrc}`);
           }}
           onError={() => {
-            console.warn(`[Video System] Thumbnail load failed for ${video.id || video.title}, trying video frame extraction.`);
+            console.warn(`[Video System] Thumbnail load failed for ${video.id || video.title}.`);
+            if (isEmbedProvider) {
+              if (externalInfo?.suggestedThumbnailUrl && thumbSrc !== externalInfo.suggestedThumbnailUrl) {
+                setThumbSrc(externalInfo.suggestedThumbnailUrl);
+              } else {
+                setThumbSrc(STOCK_THUMB_FALLBACK);
+              }
+              return;
+            }
             if (video.videoUrl && thumbSrc !== STOCK_THUMB_FALLBACK) {
               generateVideoThumbnailBlob(video.videoUrl)
                 .then((blob) => {

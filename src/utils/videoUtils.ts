@@ -122,6 +122,184 @@ export function validateFirebaseStorageUrl(url: string | undefined, fieldName: s
   return trimmed;
 }
 
+export type ExternalVideoProvider = 'youtube' | 'youtube_shorts' | 'vimeo' | 'mp4';
+
+export interface ParsedExternalVideo {
+  provider: ExternalVideoProvider;
+  providerLabel: string;
+  originalUrl: string;
+  embedUrl: string | null;
+  videoId?: string;
+  suggestedThumbnailUrl?: string;
+  isShort?: boolean;
+}
+
+const YOUTUBE_ID_PATTERN = /^[a-zA-Z0-9_-]{6,20}$/;
+const VIMEO_ID_PATTERN = /^\d{5,15}$/;
+const VIMEO_HASH_PATTERN = /^[a-zA-Z0-9]{6,32}$/;
+
+/**
+ * Checks whether a video URL points to an uploaded internal/cloud storage asset
+ * rather than an external video link (YouTube, Vimeo, or external MP4).
+ */
+export function isUploadedStorageVideoUrl(url?: string | null): boolean {
+  if (!url || typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  return (
+    trimmed.startsWith('https://firebasestorage.googleapis.com') ||
+    trimmed.startsWith('https://firebasestorage.app') ||
+    trimmed.startsWith('/uploads/') ||
+    isFsMediaUrl(trimmed)
+  );
+}
+
+/**
+ * Safely parses supported external video links:
+ * - YouTube (watch, youtu.be, embed, live)
+ * - YouTube Shorts
+ * - Vimeo (standard, unlisted with hash, player, channels, groups)
+ * - Direct MP4 URLs (http/https ending in .mp4)
+ *
+ * Returns null if the URL is invalid, uses a disallowed scheme, or is unsupported.
+ */
+export function parseExternalVideoUrl(rawUrl?: string | null): ParsedExternalVideo | null {
+  if (!rawUrl || typeof rawUrl !== 'string') return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return null;
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  const pathSegments = parsed.pathname.split('/').filter(Boolean);
+
+  // 1. YouTube & YouTube Shorts
+  const isYouTubeShortHost = host === 'youtu.be' || host === 'www.youtu.be';
+  const isYouTubeHost =
+    host === 'youtube.com' ||
+    host === 'www.youtube.com' ||
+    host === 'm.youtube.com' ||
+    host === 'music.youtube.com' ||
+    host === 'youtube-nocookie.com' ||
+    host === 'www.youtube-nocookie.com';
+
+  if (isYouTubeShortHost) {
+    const candidateId = pathSegments[0] || '';
+    if (YOUTUBE_ID_PATTERN.test(candidateId)) {
+      return {
+        provider: 'youtube',
+        providerLabel: 'YouTube',
+        originalUrl: trimmed,
+        videoId: candidateId,
+        embedUrl: `https://www.youtube.com/embed/${candidateId}?rel=0&modestbranding=1`,
+        suggestedThumbnailUrl: `https://img.youtube.com/vi/${candidateId}/hqdefault.jpg`,
+        isShort: false
+      };
+    }
+    return null;
+  }
+
+  if (isYouTubeHost) {
+    let candidateId = '';
+    let isShort = false;
+
+    if (pathSegments[0] === 'shorts' && pathSegments[1]) {
+      candidateId = pathSegments[1];
+      isShort = true;
+    } else if (pathSegments[0] === 'embed' && pathSegments[1]) {
+      candidateId = pathSegments[1];
+    } else if (pathSegments[0] === 'live' && pathSegments[1]) {
+      candidateId = pathSegments[1];
+    } else if (parsed.pathname === '/watch') {
+      candidateId = parsed.searchParams.get('v') || '';
+    }
+
+    if (YOUTUBE_ID_PATTERN.test(candidateId)) {
+      return {
+        provider: isShort ? 'youtube_shorts' : 'youtube',
+        providerLabel: isShort ? 'YouTube Shorts' : 'YouTube',
+        originalUrl: trimmed,
+        videoId: candidateId,
+        embedUrl: `https://www.youtube.com/embed/${candidateId}?rel=0&modestbranding=1`,
+        suggestedThumbnailUrl: `https://img.youtube.com/vi/${candidateId}/hqdefault.jpg`,
+        isShort
+      };
+    }
+    return null;
+  }
+
+  // 2. Vimeo
+  const isVimeoHost = host === 'vimeo.com' || host === 'www.vimeo.com' || host === 'player.vimeo.com';
+  if (isVimeoHost) {
+    let candidateId = '';
+    let hashParam = parsed.searchParams.get('h') || '';
+
+    if (host === 'player.vimeo.com' && pathSegments[0] === 'video' && pathSegments[1]) {
+      candidateId = pathSegments[1];
+    } else if (pathSegments[0] === 'channels' && pathSegments[2]) {
+      candidateId = pathSegments[2];
+    } else if (pathSegments[0] === 'groups' && pathSegments[2] === 'videos' && pathSegments[3]) {
+      candidateId = pathSegments[3];
+    } else if (pathSegments[0] && VIMEO_ID_PATTERN.test(pathSegments[0])) {
+      candidateId = pathSegments[0];
+      if (!hashParam && pathSegments[1] && VIMEO_HASH_PATTERN.test(pathSegments[1])) {
+        hashParam = pathSegments[1];
+      }
+    }
+
+    if (VIMEO_ID_PATTERN.test(candidateId)) {
+      const safeHash = VIMEO_HASH_PATTERN.test(hashParam) ? `?h=${encodeURIComponent(hashParam)}` : '';
+      return {
+        provider: 'vimeo',
+        providerLabel: 'Vimeo',
+        originalUrl: trimmed,
+        videoId: candidateId,
+        embedUrl: `https://player.vimeo.com/video/${candidateId}${safeHash}`,
+        isShort: false
+      };
+    }
+    return null;
+  }
+
+  // 3. Direct MP4 URL
+  if (parsed.pathname.toLowerCase().endsWith('.mp4')) {
+    return {
+      provider: 'mp4',
+      providerLabel: 'Direct MP4',
+      originalUrl: trimmed,
+      embedUrl: null,
+      isShort: false
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Validates an external video URL and throws a clear error message if invalid.
+ */
+export function validateExternalVideoUrl(rawUrl?: string | null): ParsedExternalVideo {
+  const trimmed = rawUrl?.trim() || '';
+  if (!trimmed) {
+    throw new Error('Please enter a valid video URL.');
+  }
+  const parsed = parseExternalVideoUrl(trimmed);
+  if (!parsed) {
+    throw new Error(
+      'Unsupported video link. Please paste a valid YouTube, YouTube Shorts, Vimeo, or direct .mp4 URL (starting with https:// or http://).'
+    );
+  }
+  return parsed;
+}
+
 /**
  * Validates array of VideoItems loaded from Firestore collection 'videos'.
  * Enforces:

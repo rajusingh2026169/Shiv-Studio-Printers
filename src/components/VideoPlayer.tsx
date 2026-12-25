@@ -12,6 +12,7 @@ import {
   Film
 } from 'lucide-react';
 import { useResolvedMediaUrl } from './StudioMedia';
+import { parseExternalVideoUrl } from '../utils/videoUtils';
 
 interface VideoPlayerProps {
   src: string;
@@ -24,29 +25,39 @@ interface VideoPlayerProps {
   videoRefOut?: React.RefObject<HTMLVideoElement | null>;
 }
 
-function getEmbedUrl(rawUrl: string): string | null {
+function getEmbedInfo(rawUrl: string, autoPlay: boolean): { url: string; isShort: boolean } | null {
   try {
-    const url = rawUrl.trim();
-    if (!url.startsWith('http://') && !url.startsWith('https://')) return null;
-
-    // YouTube watch / short / shorts URLs
-    const ytMatch = url.match(
-      /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/
-    );
-    if (ytMatch && ytMatch[1]) {
-      return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+    const trimmed = rawUrl.trim();
+    const external = parseExternalVideoUrl(trimmed);
+    if (external && external.embedUrl) {
+      let embedUrl = external.embedUrl;
+      if (autoPlay) {
+        const sep = embedUrl.includes('?') ? '&' : '?';
+        if (external.provider === 'youtube' || external.provider === 'youtube_shorts') {
+          embedUrl = `${embedUrl}${sep}autoplay=1&playsinline=1`;
+        } else if (external.provider === 'vimeo') {
+          embedUrl = `${embedUrl}${sep}autoplay=1`;
+        }
+      }
+      return { url: embedUrl, isShort: Boolean(external.isShort) };
     }
 
-    // Vimeo
-    const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-    if (vimeoMatch && vimeoMatch[1]) {
-      return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+    // Preserve existing Google Drive file preview support
+    let parsed: URL;
+    try {
+      parsed = new URL(trimmed);
+    } catch {
+      return null;
     }
-
-    // Google Drive file preview
-    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-    if (driveMatch && driveMatch[1]) {
-      return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    if (parsed.hostname.toLowerCase() === 'drive.google.com') {
+      const driveMatch = parsed.pathname.match(/^\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return {
+          url: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
+          isShort: false
+        };
+      }
     }
 
     return null;
@@ -185,21 +196,34 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   }
 
   const cleanSrc = resolvedVideoSrc || src.trim();
-  const embedSrc = getEmbedUrl(cleanSrc);
+  const embedInfo = getEmbedInfo(cleanSrc, autoPlay);
 
-  if (embedSrc) {
+  if (embedInfo) {
     return (
-      <div className={`relative aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800 ${className}`}>
+      <div
+        className={`relative bg-black rounded-2xl overflow-hidden border border-slate-800 ${
+          embedInfo.isShort
+            ? 'w-full max-w-[380px] aspect-[9/16] max-h-[72vh] mx-auto'
+            : 'aspect-video w-full'
+        } ${className}`}
+      >
         <iframe
-          src={embedSrc}
+          src={embedInfo.url}
           title={title || 'SHIV STUDIO Film'}
           className="w-full h-full border-0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
       </div>
     );
   }
+
+  const isSafeDirectLink =
+    cleanSrc.startsWith('https://') ||
+    cleanSrc.startsWith('http://') ||
+    cleanSrc.startsWith('/uploads/') ||
+    cleanSrc.startsWith('blob:');
 
   return (
     <div className={`relative aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800 group ${className}`}>
@@ -228,15 +252,17 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             >
               Retry Loading
             </button>
-            <a
-              href={cleanSrc}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-xs text-amber-400 rounded-xl font-medium border border-amber-500/30 transition-colors flex items-center gap-1.5"
-            >
-              <span>Open Direct Link</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            {isSafeDirectLink && (
+              <a
+                href={cleanSrc}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-xs text-amber-400 rounded-xl font-medium border border-amber-500/30 transition-colors flex items-center gap-1.5"
+              >
+                <span>Open Direct Link</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
           </div>
         </div>
       ) : null}

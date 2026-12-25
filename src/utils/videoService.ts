@@ -12,7 +12,13 @@ import {
   increment
 } from 'firebase/firestore';
 import { VideoItem } from '../types';
-import { validateFirebaseStorageUrl, deleteStorageFileByUrl, uploadThumbnailResumable, validateAndFilterVideoDocs } from './videoUtils';
+import {
+  validateFirebaseStorageUrl,
+  deleteStorageFileByUrl,
+  uploadThumbnailResumable,
+  validateAndFilterVideoDocs,
+  isUploadedStorageVideoUrl
+} from './videoUtils';
 import { STUDIO_IMAGES } from '../assets/studioAssets';
 
 /**
@@ -54,7 +60,7 @@ export async function saveVideoMetadata(videoData: Partial<VideoItem>): Promise<
     category: videoData.category || 'gallery',
     videoUrl: validVideoUrl,
     thumbnailUrl: validThumbnailUrl,
-    duration: videoData.duration && videoData.duration !== '00:00' ? videoData.duration : '00:00',
+    duration: videoData.duration === '' ? '' : (videoData.duration && videoData.duration !== '00:00' ? videoData.duration : '00:00'),
     fileSize: videoData.fileSize || '0 MB',
     createdAt: videoData.createdAt || nowIso,
     updatedAt: nowIso,
@@ -130,7 +136,7 @@ export async function deleteVideo(videoId: string): Promise<void> {
     const snap = await getDoc(docRef);
     if (snap.exists()) {
       const data = snap.data() as VideoItem;
-      if (data.videoUrl) {
+      if (data.videoUrl && isUploadedStorageVideoUrl(data.videoUrl)) {
         await deleteStorageFileByUrl(data.videoUrl);
       }
       if (data.thumbnailUrl) {

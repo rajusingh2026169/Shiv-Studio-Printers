@@ -7,13 +7,20 @@ import {
   incrementVideoViews 
 } from '../utils/videoService';
 import { VideoItem } from '../types';
-import { validateAndFilterVideoDocs } from '../utils/videoUtils';
+import {
+  validateAndFilterVideoDocs,
+  isUploadedStorageVideoUrl,
+  parseExternalVideoUrl
+} from '../utils/videoUtils';
 import { VideoUploader } from './VideoUploader';
+import { VideoLinkForm } from './VideoLinkForm';
 import { VideoPlayer } from './VideoPlayer';
 import { VideoCard } from './VideoCard';
 import { 
   Film, 
   Plus, 
+  Upload,
+  Link2,
   Trash2, 
   ArrowUp, 
   ArrowDown, 
@@ -42,6 +49,7 @@ export const AdminVideoManager: React.FC<AdminVideoManagerProps> = ({
   const [videos, setVideos] = useState<VideoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showUploader, setShowUploader] = useState(false);
+  const [inputMode, setInputMode] = useState<'upload' | 'link'>('upload');
   const [editingVideo, setEditingVideo] = useState<VideoItem | null>(null);
   const [previewVideo, setPreviewVideo] = useState<VideoItem | null>(null);
   const [notification, setNotification] = useState<string | null>(null);
@@ -70,7 +78,11 @@ export const AdminVideoManager: React.FC<AdminVideoManagerProps> = ({
 
         // Category filter
         let filtered = valid;
-        if (activeTab !== 'all') {
+        if (activeTab === 'gallery') {
+          filtered = valid.filter(
+            v => v.category === 'gallery' || !['products', 'services', 'portfolio'].includes(v.category)
+          );
+        } else if (activeTab !== 'all') {
           filtered = valid.filter(v => v.category === activeTab);
         }
         if (entityId) {
@@ -155,20 +167,26 @@ export const AdminVideoManager: React.FC<AdminVideoManagerProps> = ({
         <button
           type="button"
           onClick={() => {
-            setEditingVideo(null);
-            setShowUploader(!showUploader);
+            if (showUploader || editingVideo) {
+              setEditingVideo(null);
+              setShowUploader(false);
+            } else {
+              setEditingVideo(null);
+              setInputMode('upload');
+              setShowUploader(true);
+            }
           }}
-          className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition-all flex items-center justify-center gap-2"
+          className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 shrink-0"
         >
-          {showUploader ? (
+          {showUploader || editingVideo ? (
             <>
               <X className="w-4 h-4" />
-              <span>Close Uploader</span>
+              <span>Close Form</span>
             </>
           ) : (
             <>
               <Plus className="w-4 h-4" />
-              <span>Upload New Video</span>
+              <span>Add New Film</span>
             </>
           )}
         </button>
@@ -189,23 +207,79 @@ export const AdminVideoManager: React.FC<AdminVideoManagerProps> = ({
         </div>
       )}
 
-      {/* Upload Component */}
+      {/* Add New Film: Upload Video OR Add Video Link */}
       {(showUploader || editingVideo) && (
-        <VideoUploader
-          category={(editingVideo?.category as any) || (activeTab === 'all' ? 'gallery' : activeTab as any)}
-          entityId={editingVideo?.entityId || entityId}
-          editingVideo={editingVideo}
-          onUploadComplete={(video) => {
-            notify(`Video "${video.title}" uploaded & saved to Firebase successfully!`);
-            setShowUploader(false);
-            setEditingVideo(null);
-            if (onVideoChange) onVideoChange();
-          }}
-          onCancel={() => {
-            setShowUploader(false);
-            setEditingVideo(null);
-          }}
-        />
+        <div className="space-y-4">
+          {!editingVideo && (
+            <div className="bg-slate-900 border border-slate-800 p-1.5 rounded-2xl inline-flex flex-wrap gap-1.5 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => setInputMode('upload')}
+                className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                  inputMode === 'upload'
+                    ? 'bg-amber-500 text-slate-950 shadow'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                }`}
+              >
+                <Upload className="w-4 h-4" />
+                <span>Upload Video</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setInputMode('link')}
+                className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                  inputMode === 'link'
+                    ? 'bg-amber-500 text-slate-950 shadow'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                }`}
+              >
+                <Link2 className="w-4 h-4" />
+                <span>Add Video Link</span>
+              </button>
+            </div>
+          )}
+
+          {inputMode === 'link' ? (
+            <VideoLinkForm
+              defaultCategory={
+                editingVideo?.category ||
+                (activeTab === 'all' || activeTab === 'gallery' ? 'Cinematic Films' : activeTab)
+              }
+              entityId={editingVideo?.entityId || entityId}
+              editingVideo={editingVideo}
+              onSaveComplete={(video) => {
+                notify(
+                  editingVideo
+                    ? `Video link "${video.title}" updated successfully!`
+                    : `Video link "${video.title}" saved to Firestore successfully!`
+                );
+                setShowUploader(false);
+                setEditingVideo(null);
+                if (onVideoChange) onVideoChange();
+              }}
+              onCancel={() => {
+                setShowUploader(false);
+                setEditingVideo(null);
+              }}
+            />
+          ) : (
+            <VideoUploader
+              category={(editingVideo?.category as any) || (activeTab === 'all' ? 'gallery' : activeTab as any)}
+              entityId={editingVideo?.entityId || entityId}
+              editingVideo={editingVideo}
+              onUploadComplete={(video) => {
+                notify(`Video "${video.title}" uploaded & saved to Firebase successfully!`);
+                setShowUploader(false);
+                setEditingVideo(null);
+                if (onVideoChange) onVideoChange();
+              }}
+              onCancel={() => {
+                setShowUploader(false);
+                setEditingVideo(null);
+              }}
+            />
+          )}
+        </div>
       )}
 
       {/* Category Tabs */}
@@ -238,16 +312,33 @@ export const AdminVideoManager: React.FC<AdminVideoManagerProps> = ({
           <div className="space-y-1">
             <h3 className="text-base font-bold text-white">No Production Videos Found</h3>
             <p className="text-xs text-slate-400 max-w-md mx-auto">
-              No video assets exist in category "{activeTab}". Click "Upload New Video" above to upload an MP4, MOV, or WEBM file.
+              No video assets exist in category "{activeTab}". Click "Add New Film" above to upload a file or add a YouTube, Vimeo, or MP4 link.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setShowUploader(true)}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-semibold rounded-xl border border-slate-700 transition-colors"
-          >
-            Upload First Video
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                setEditingVideo(null);
+                setInputMode('upload');
+                setShowUploader(true);
+              }}
+              className="w-full sm:w-auto px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-semibold rounded-xl border border-slate-700 transition-colors"
+            >
+              Upload Video
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setEditingVideo(null);
+                setInputMode('link');
+                setShowUploader(true);
+              }}
+              className="w-full sm:w-auto px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-xl transition-colors"
+            >
+              Add Video Link
+            </button>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -261,6 +352,10 @@ export const AdminVideoManager: React.FC<AdminVideoManagerProps> = ({
                   setPreviewVideo(v);
                 }}
                 onEdit={(v) => {
+                  const isExternalLink =
+                    !isUploadedStorageVideoUrl(v.videoUrl) &&
+                    Boolean(parseExternalVideoUrl(v.videoUrl));
+                  setInputMode(isExternalLink ? 'link' : 'upload');
                   setEditingVideo(v);
                   setShowUploader(true);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -296,14 +391,20 @@ export const AdminVideoManager: React.FC<AdminVideoManagerProps> = ({
 
       {/* Video Preview Modal */}
       {previewVideo && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden max-w-4xl w-full p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => setPreviewVideo(null)}
+        >
+          <div
+            className="bg-slate-900 border border-slate-800 rounded-3xl overflow-y-auto max-h-[92vh] max-w-4xl w-full p-4 sm:p-6 space-y-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold text-white line-clamp-1">{previewVideo.title}</h3>
               <button
                 type="button"
                 onClick={() => setPreviewVideo(null)}
-                className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors"
+                className="p-2 shrink-0 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -314,6 +415,7 @@ export const AdminVideoManager: React.FC<AdminVideoManagerProps> = ({
               poster={previewVideo.thumbnailUrl}
               title={previewVideo.title}
               description={previewVideo.description}
+              autoPlay
             />
           </div>
         </div>
