@@ -6,6 +6,7 @@ import { db } from '../firebase';
 import { STUDIO_IMAGES } from '../assets/studioAssets';
 import { StudioImage } from './StudioMedia';
 import { OfferBannerDisplay } from './OfferBannerDisplay';
+import { PWAInstallButton } from './PWAInstallButton';
 import {
   Menu,
   X,
@@ -16,7 +17,14 @@ import {
   CalendarDays,
   ChevronDown,
   Image as ImageIcon,
-  Layers
+  Layers,
+  Home,
+  Briefcase,
+  Mail,
+  Info,
+  Gift,
+  Heart,
+  Package
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -51,6 +59,7 @@ const SERVICE_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
 export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
   const { currentUser, userProfile, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
+  const [tabletMenuOpen, setTabletMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const navigate = useNavigate();
@@ -82,6 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
   useEffect(() => {
     setServicesDropdownOpen(false);
     setIsOpen(false);
+    setTabletMenuOpen(false);
     setMobileServicesOpen(false);
   }, [location.pathname, location.search]);
 
@@ -100,6 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
       if (event.key === 'Escape') {
         setServicesDropdownOpen(false);
         setIsOpen(false);
+        setTabletMenuOpen(false);
       }
     };
 
@@ -112,6 +123,16 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
+
+  // Lock background scroll while mobile slide-out drawer is open (< 768px)
+  useEffect(() => {
+    if (!isOpen || window.innerWidth >= 768) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     return () => {
@@ -142,6 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
     try {
       await logout();
       setIsOpen(false);
+      setTabletMenuOpen(false);
       setServicesDropdownOpen(false);
       navigate('/');
     } catch (err) {
@@ -174,8 +196,271 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
   return (
     <>
       <OfferBannerDisplay position="sticky_announcement" />
-      <header className="sticky top-0 z-50 bg-[#111111]/95 backdrop-blur-md border-b border-white/10 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-50 bg-[#111111]/95 backdrop-blur-md border-b border-white/10 text-white pt-[env(safe-area-inset-top)]">
+        {/* Mobile-Only Header (< 768px) (Left: Hamburger | Center: Logo & Name | Right: Cart & Account) */}
+        <div className="flex md:hidden items-center justify-between h-14 px-3 gap-2">
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            className="p-2 -ml-1 rounded-lg text-neutral-200 hover:text-[#D4AF37] hover:bg-[#1A1A1A] transition-colors shrink-0"
+            aria-label="Open menu"
+            aria-expanded={isOpen}
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+
+          <Link
+            to="/"
+            className="flex items-center justify-center gap-2 min-w-0 flex-1"
+            aria-label="SHIV STUDIO & PRINTERS Home"
+          >
+            <StudioImage
+              src={settings.logoUrl}
+              fallback={STUDIO_IMAGES.logo}
+              alt="SHIV STUDIO & PRINTERS"
+              className="h-7 w-7 object-cover rounded-full border border-[#D4AF37]/50 shrink-0"
+            />
+            <span className="font-display font-bold text-[13px] min-[390px]:text-[15px] tracking-wider text-white uppercase leading-none truncate">
+              SHIV STUDIO &amp; PRINTERS
+            </span>
+          </Link>
+
+          <div className="flex items-center gap-0.5 shrink-0">
+            <Link
+              to="/cart"
+              className="relative p-2 text-neutral-200 hover:text-[#D4AF37] transition-colors shrink-0"
+              aria-label="My Cart"
+            >
+              <ShoppingCart className="h-[19px] w-[19px]" />
+              {cartCount > 0 && (
+                <span className="absolute top-0.5 right-0.5 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 text-[9px] font-bold text-[#111111] bg-[#D4AF37] rounded-full tabular-nums">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+            <Link
+              to={currentUser ? dashboardRoute : '/login'}
+              className="p-2 -mr-1 text-neutral-200 hover:text-[#D4AF37] transition-colors shrink-0"
+              aria-label="My Account"
+            >
+              <User className="h-[19px] w-[19px]" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Tablet-Only Header (768px - 1023px, Original Layout) */}
+        <div className="hidden md:flex lg:hidden items-center justify-between h-16 px-6 gap-4">
+          <Link to="/" className="flex items-center space-x-3 shrink-0 min-w-0">
+            <StudioImage
+              src={settings.logoUrl}
+              fallback={STUDIO_IMAGES.logo}
+              alt={settings.studioName || 'SHIV STUDIO'}
+              className="h-9 w-9 object-cover rounded-full border border-[#D4AF37]/50 shrink-0"
+            />
+            <div className="leading-none min-w-0">
+              <span className="font-display font-bold text-xl tracking-wider text-white uppercase whitespace-nowrap block truncate">
+                {settings.studioName || 'SHIV STUDIO'}
+              </span>
+              <span className="text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase font-sans block whitespace-nowrap">
+                Arvind Creation
+              </span>
+            </div>
+          </Link>
+
+          <div className="flex items-center space-x-2 shrink-0">
+            <Link
+              to="/booking"
+              className="px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#111111] bg-[#D4AF37] hover:bg-[#E5C158] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              Book Now
+            </Link>
+            <Link
+              to="/cart"
+              className="relative p-2 text-neutral-300 hover:text-[#D4AF37] transition-colors shrink-0"
+              aria-label="Shopping Cart"
+            >
+              <ShoppingCart className="h-5 w-5" />
+              {cartCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 text-[9px] font-bold text-[#111111] bg-[#D4AF37] rounded-full tabular-nums">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setTabletMenuOpen((prev) => !prev)}
+              className="p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-[#1A1A1A] transition-colors shrink-0"
+              aria-label={tabletMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={tabletMenuOpen}
+            >
+              {tabletMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Tablet Dropdown Menu (768px - 1023px, Original Layout) */}
+        {tabletMenuOpen && (
+          <div className="hidden md:block lg:hidden bg-[#111111] border-t border-white/10 px-6 py-4 space-y-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
+            <Link
+              to="/"
+              onClick={() => setTabletMenuOpen(false)}
+              className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                isActive('/') ? 'text-[#D4AF37] bg-[#1A1A1A]' : 'text-neutral-200 hover:bg-[#1A1A1A]'
+              }`}
+            >
+              Home
+            </Link>
+
+            {/* Tap-to-expand Services accordion */}
+            <div className="rounded-lg overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setMobileServicesOpen((prev) => !prev)}
+                aria-expanded={mobileServicesOpen}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  isServicesSectionActive || mobileServicesOpen
+                    ? 'text-[#D4AF37] bg-[#1A1A1A]'
+                    : 'text-neutral-200 hover:bg-[#1A1A1A]'
+                }`}
+              >
+                <span>Services</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    mobileServicesOpen ? 'rotate-180 text-[#D4AF37]' : 'text-neutral-400'
+                  }`}
+                />
+              </button>
+              {mobileServicesOpen && (
+                <div className="mt-1 ml-3 pl-3 border-l border-[#D4AF37]/25 space-y-1">
+                  {SERVICE_DROPDOWN_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    const active = isDropdownItemActive(item);
+                    return (
+                      <Link
+                        key={item.label}
+                        to={item.path}
+                        onClick={() => {
+                          setTabletMenuOpen(false);
+                          setMobileServicesOpen(false);
+                        }}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
+                          active
+                            ? 'text-[#D4AF37] bg-[#1A1A1A]'
+                            : 'text-neutral-300 hover:text-white hover:bg-[#1A1A1A]'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <Link
+              to="/wedding-cards"
+              onClick={() => setTabletMenuOpen(false)}
+              className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                isActive('/wedding-cards')
+                  ? 'text-[#D4AF37] bg-[#1A1A1A]'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A]'
+              }`}
+            >
+              Wedding Cards
+            </Link>
+
+            <Link
+              to="/store"
+              onClick={() => setTabletMenuOpen(false)}
+              className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                isFramesGiftsActive
+                  ? 'text-[#D4AF37] bg-[#1A1A1A]'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A]'
+              }`}
+            >
+              Frames &amp; Gifts
+            </Link>
+
+            <Link
+              to="/about"
+              onClick={() => setTabletMenuOpen(false)}
+              className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                isActive('/about') ? 'text-[#D4AF37] bg-[#1A1A1A]' : 'text-neutral-200 hover:bg-[#1A1A1A]'
+              }`}
+            >
+              About
+            </Link>
+
+            <Link
+              to="/contact"
+              onClick={() => setTabletMenuOpen(false)}
+              className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                isActive('/contact')
+                  ? 'text-[#D4AF37] bg-[#1A1A1A]'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A]'
+              }`}
+            >
+              Contact
+            </Link>
+
+            <Link
+              to="/track-order"
+              onClick={() => setTabletMenuOpen(false)}
+              className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                isActive('/track-order')
+                  ? 'text-[#D4AF37] bg-[#1A1A1A]'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A]'
+              }`}
+            >
+              Track Order
+            </Link>
+
+            <div className="pt-3 mt-3 border-t border-white/10 space-y-2">
+              {currentUser ? (
+                <>
+                  <Link
+                    to={dashboardRoute}
+                    onClick={() => setTabletMenuOpen(false)}
+                    className="flex items-center space-x-2 px-3 py-2.5 rounded-lg bg-[#1A1A1A] text-[#D4AF37] text-sm font-medium"
+                  >
+                    <LayoutDashboard className="h-4 w-4" />
+                    <span>{isAdminUser ? 'Admin Studio' : 'Client Portal'}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full flex items-center space-x-2 px-3 py-2.5 rounded-lg text-rose-400 hover:bg-rose-500/10 text-sm font-medium"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>Logout</span>
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setTabletMenuOpen(false)}
+                  className="flex items-center space-x-2 px-3 py-2.5 rounded-lg bg-[#1A1A1A] text-white text-sm font-medium"
+                >
+                  <User className="h-4 w-4 text-[#D4AF37]" />
+                  <span>Sign In</span>
+                </Link>
+              )}
+
+              <Link
+                to="/booking"
+                onClick={() => setTabletMenuOpen(false)}
+                className="flex items-center justify-center space-x-2 w-full py-2.5 rounded-lg bg-[#D4AF37] text-[#111111] text-sm font-semibold uppercase tracking-wider"
+              >
+                <CalendarDays className="h-4 w-4" />
+                <span>Book Now</span>
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* Desktop Header (Unchanged) */}
+        <div className="hidden lg:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-3 sm:gap-4">
             {/* Brand Logo */}
             <Link to="/" className="flex items-center space-x-2.5 sm:space-x-3 shrink-0 min-w-0">
@@ -375,210 +660,264 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
               </Link>
             </div>
 
-            {/* Mobile Controls */}
-            <div className="flex lg:hidden items-center space-x-2 sm:space-x-3 shrink-0">
-              <Link
-                to="/booking"
-                className="px-3 sm:px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#111111] bg-[#D4AF37] hover:bg-[#E5C158] rounded-lg whitespace-nowrap shrink-0"
-              >
-                Book Now
-              </Link>
-              <Link
-                to="/cart"
-                className="relative p-2 text-neutral-300 hover:text-[#D4AF37] transition-colors shrink-0"
-                aria-label="Shopping Cart"
-              >
-                <ShoppingCart className="h-5 w-5" />
-                {cartCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-[#111111] bg-[#D4AF37] rounded-full tabular-nums">
-                    {cartCount}
-                  </span>
-                )}
-              </Link>
-              <button
-                type="button"
-                onClick={() => setIsOpen((prev) => !prev)}
-                className="p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-[#1A1A1A] transition-colors shrink-0"
-                aria-label="Toggle Menu"
-                aria-expanded={isOpen}
-              >
-                {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
-            </div>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Drawer */}
-        {isOpen && (
-          <div className="lg:hidden bg-[#111111] border-t border-white/10 px-4 py-4 space-y-1.5 max-h-[calc(100vh-4rem)] overflow-y-auto overflow-x-hidden">
+      {/* Mobile Slide-Out Navigation Drawer (< 768px) */}
+      <div
+        className={`fixed inset-0 z-[60] md:hidden transition-opacity duration-250 ${
+          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        aria-hidden={!isOpen}
+      >
+        {/* Backdrop */}
+        <div
+          className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+          onClick={() => setIsOpen(false)}
+        />
+
+        {/* Slide-out Panel */}
+        <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation menu"
+          className={`absolute inset-y-0 left-0 w-[82vw] max-w-[320px] bg-[#111111] border-r border-[#D4AF37]/20 shadow-2xl flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-out ${
+            isOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          {/* Drawer Header */}
+          <div className="flex items-center justify-between px-4 h-16 border-b border-white/10 shrink-0">
             <Link
               to="/"
               onClick={() => setIsOpen(false)}
-              className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className="flex items-center gap-2.5 min-w-0"
+            >
+              <StudioImage
+                src={settings.logoUrl}
+                fallback={STUDIO_IMAGES.logo}
+                alt="SHIV STUDIO & PRINTERS"
+                className="h-9 w-9 object-cover rounded-full border border-[#D4AF37]/50 shrink-0"
+              />
+              <div className="min-w-0 leading-tight">
+                <span className="font-display font-bold text-sm tracking-wider text-white uppercase block truncate">
+                  SHIV STUDIO &amp; PRINTERS
+                </span>
+                <span className="text-[9px] tracking-[0.2em] text-[#D4AF37] uppercase block truncate">
+                  Arvind Creation
+                </span>
+              </div>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-[#1A1A1A] transition-colors shrink-0"
+              aria-label="Close menu"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Drawer Navigation Links */}
+          <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Mobile drawer navigation">
+            {currentUser && (
+              <div className="px-3 py-2.5 mb-2 rounded-xl bg-[#1A1A1A] border border-[#D4AF37]/20">
+                <p className="text-[10px] uppercase tracking-widest text-[#D4AF37] font-semibold">
+                  {isAdminUser ? 'Admin Account' : 'Signed In'}
+                </p>
+                <p className="text-xs font-medium text-white truncate mt-0.5">
+                  {userProfile?.fullName || currentUser.email}
+                </p>
+              </div>
+            )}
+
+            <Link
+              to="/"
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 isActive('/')
-                  ? 'bg-[#1A1A1A] text-[#D4AF37]'
-                  : 'text-neutral-300 hover:bg-[#1A1A1A] hover:text-white'
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
               }`}
             >
-              Home
+              <Home className="h-4 w-4 shrink-0" />
+              <span>Home</span>
             </Link>
 
-            {/* Tap-to-Expand Services Accordion (ONLY Portfolio / Gallery and Packages & Pricing) */}
-            <div className="rounded-xl overflow-hidden">
-              <button
-                type="button"
-                onClick={() => setMobileServicesOpen((prev) => !prev)}
-                aria-expanded={mobileServicesOpen}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                  isServicesSectionActive || mobileServicesOpen
-                    ? 'bg-[#1A1A1A] text-[#D4AF37]'
-                    : 'text-neutral-300 hover:bg-[#1A1A1A] hover:text-white'
-                }`}
-              >
-                <span>Services</span>
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-200 ease-out ${
-                    mobileServicesOpen ? 'rotate-180 text-[#D4AF37]' : ''
-                  }`}
-                />
-              </button>
-
-              <div
-                className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
-                  mobileServicesOpen ? 'grid-rows-[1fr] opacity-100 mt-1' : 'grid-rows-[0fr] opacity-0'
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="pl-3 pr-1 py-1 space-y-1 border-l border-[#D4AF37]/30 ml-3">
-                    {SERVICE_DROPDOWN_ITEMS.map((item) => {
-                      const Icon = item.icon;
-                      const active = isDropdownItemActive(item);
-                      return (
-                        <Link
-                          key={item.label}
-                          to={item.path}
-                          onClick={() => {
-                            setMobileServicesOpen(false);
-                            setIsOpen(false);
-                          }}
-                          className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-colors min-h-[40px] ${
-                            active
-                              ? 'bg-[#1A1A1A] text-[#D4AF37]'
-                              : 'text-neutral-300 hover:bg-[#1A1A1A] hover:text-white'
-                          }`}
-                        >
-                          <Icon
-                            className={`h-3.5 w-3.5 shrink-0 ${
-                              active ? 'text-[#D4AF37]' : 'text-neutral-400'
-                            }`}
-                          />
-                          <span className="truncate">{item.label}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
+            <Link
+              to="/services"
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                location.pathname.startsWith('/services')
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
+              }`}
+            >
+              <Briefcase className="h-4 w-4 shrink-0" />
+              <span>Services</span>
+            </Link>
 
             <Link
               to="/wedding-cards"
               onClick={() => setIsOpen(false)}
-              className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 isActive('/wedding-cards')
-                  ? 'bg-[#1A1A1A] text-[#D4AF37]'
-                  : 'text-neutral-300 hover:bg-[#1A1A1A] hover:text-white'
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
               }`}
             >
-              Wedding Cards
+              <Heart className="h-4 w-4 shrink-0" />
+              <span>Wedding Cards</span>
             </Link>
 
             <Link
               to="/store"
               onClick={() => setIsOpen(false)}
-              className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 isFramesGiftsActive
-                  ? 'bg-[#1A1A1A] text-[#D4AF37]'
-                  : 'text-neutral-300 hover:bg-[#1A1A1A] hover:text-white'
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
               }`}
             >
-              Frames &amp; Gifts
+              <Gift className="h-4 w-4 shrink-0" />
+              <span>Frames &amp; Gifts</span>
+            </Link>
+
+            <Link
+              to="/gallery"
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                location.pathname.startsWith('/gallery') || location.pathname.startsWith('/portfolio')
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
+              }`}
+            >
+              <ImageIcon className="h-4 w-4 shrink-0" />
+              <span>Portfolio &amp; Film Gallery</span>
             </Link>
 
             <Link
               to="/about"
               onClick={() => setIsOpen(false)}
-              className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 isActive('/about')
-                  ? 'bg-[#1A1A1A] text-[#D4AF37]'
-                  : 'text-neutral-300 hover:bg-[#1A1A1A] hover:text-white'
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
               }`}
             >
-              About
+              <Info className="h-4 w-4 shrink-0" />
+              <span>About Us</span>
             </Link>
 
             <Link
               to="/contact"
               onClick={() => setIsOpen(false)}
-              className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 isActive('/contact')
-                  ? 'bg-[#1A1A1A] text-[#D4AF37]'
-                  : 'text-neutral-300 hover:bg-[#1A1A1A] hover:text-white'
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
               }`}
             >
-              Contact
+              <Mail className="h-4 w-4 shrink-0" />
+              <span>Contact Us</span>
             </Link>
 
-            <div className="pt-3 mt-3 border-t border-white/10 space-y-2">
+            <Link
+              to="/booking"
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                isActive('/booking')
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
+              }`}
+            >
+              <CalendarDays className="h-4 w-4 shrink-0" />
+              <span>Book Now</span>
+            </Link>
+
+            <Link
+              to="/cart"
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                isActive('/cart')
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <ShoppingCart className="h-4 w-4 shrink-0" />
+                <span>My Cart</span>
+              </span>
+              {cartCount > 0 && (
+                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[10px] font-bold text-[#111111] bg-[#D4AF37] rounded-full tabular-nums">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+
+            <Link
+              to={currentUser ? dashboardRoute : '/login'}
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                location.pathname.startsWith('/login') ||
+                location.pathname.startsWith('/register') ||
+                location.pathname.startsWith('/customer') ||
+                location.pathname.startsWith('/admin')
+                  ? 'bg-[#1A1A1A] text-[#D4AF37] border border-[#D4AF37]/25'
+                  : 'text-neutral-200 hover:bg-[#1A1A1A] hover:text-white border border-transparent'
+              }`}
+            >
+              <User className="h-4 w-4 shrink-0" />
+              <span>My Account</span>
+            </Link>
+
+            {/* Quick Secondary Links */}
+            <div className="pt-3 mt-3 border-t border-white/10 space-y-1">
+              <Link
+                to="/packages"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-neutral-400 hover:text-white hover:bg-[#1A1A1A] transition-colors"
+              >
+                <Layers className="h-3.5 w-3.5 shrink-0" />
+                <span>Packages &amp; Pricing</span>
+              </Link>
               <Link
                 to="/track-order"
                 onClick={() => setIsOpen(false)}
-                className="block px-3 py-2.5 rounded-lg bg-[#1A1A1A] text-neutral-200 hover:text-[#D4AF37] text-xs font-medium text-center"
+                className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-neutral-400 hover:text-white hover:bg-[#1A1A1A] transition-colors"
               >
-                Track Order
-              </Link>
-
-              {currentUser ? (
-                <>
-                  <Link
-                    to={dashboardRoute}
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-center space-x-2 w-full py-2.5 rounded-lg bg-[#1A1A1A] border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold"
-                  >
-                    <LayoutDashboard className="h-4 w-4" />
-                    <span>{isAdminUser ? 'Open Admin Studio' : 'My Customer Portal'}</span>
-                  </Link>
-                  <button
-                    onClick={handleLogout}
-                    className="flex items-center justify-center space-x-2 w-full py-2.5 rounded-lg text-rose-400 hover:bg-rose-500/10 text-xs font-medium"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span>Logout</span>
-                  </button>
-                </>
-              ) : (
-                <Link
-                  to="/login"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center space-x-2 w-full py-2.5 rounded-lg border border-white/15 text-neutral-200 text-xs font-semibold"
-                >
-                  <User className="h-4 w-4 text-[#D4AF37]" />
-                  <span>Client / Admin Sign In</span>
-                </Link>
-              )}
-
-              <Link
-                to="/booking"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center space-x-2 w-full py-3 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#111111] text-xs font-semibold uppercase tracking-wider transition-colors"
-              >
-                <CalendarDays className="h-4 w-4" />
-                <span>Book Now</span>
+                <Package className="h-3.5 w-3.5 shrink-0" />
+                <span>Track Order</span>
               </Link>
             </div>
+          </nav>
+
+          {/* Drawer Footer: PWA Install + Book CTA + Logout */}
+          <div className="p-4 border-t border-white/10 space-y-2.5 shrink-0 bg-[#111111]">
+            <PWAInstallButton />
+
+            <Link
+              to="/booking"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#111111] text-xs font-bold uppercase tracking-wider transition-colors"
+            >
+              <CalendarDays className="h-4 w-4" />
+              <span>Book Now</span>
+            </Link>
+
+            {currentUser && (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex items-center justify-center gap-2 w-full py-2 rounded-lg text-rose-400 hover:bg-rose-500/10 text-xs font-medium transition-colors"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>Logout</span>
+              </button>
+            )}
           </div>
-        )}
-      </header>
+        </aside>
+      </div>
     </>
   );
 };

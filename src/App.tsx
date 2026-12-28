@@ -4,6 +4,8 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { MobileBottomNav } from './components/MobileBottomNav';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { Landing } from './pages/Landing';
 import { About } from './pages/About';
 import { Services } from './pages/Services';
@@ -192,7 +194,7 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#111111] text-white min-h-screen flex flex-col justify-between font-sans selection:bg-[#D4AF37] selection:text-[#111111]">
+    <div className="bg-[#111111] text-white min-h-screen flex flex-col justify-between font-sans selection:bg-[#D4AF37] selection:text-[#111111] pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
       <Navbar 
         cartCount={cart.reduce((sum, item) => sum + (item.itemType === 'wedding_card' ? 1 : item.quantity), 0)} 
         wishlistCount={wishlist.length} 
@@ -304,6 +306,8 @@ const MainAppContent: React.FC = () => {
 
       <Footer />
       <WhatsAppButton />
+      <OfflineIndicator />
+      <MobileBottomNav />
     </div>
   );
 };

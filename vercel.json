@@ -13,6 +13,18 @@
       "destination": "/google40bec1f964c72534.html"
     },
     {
+      "source": "/manifest.webmanifest",
+      "destination": "/manifest.webmanifest"
+    },
+    {
+      "source": "/sw.js",
+      "destination": "/sw.js"
+    },
+    {
+      "source": "/workbox-(.*).js",
+      "destination": "/workbox-$1.js"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

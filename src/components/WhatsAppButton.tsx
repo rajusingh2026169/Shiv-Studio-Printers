@@ -36,7 +36,7 @@ export const WhatsAppButton: React.FC = () => {
   const callUrl = `tel:${phone}`;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end space-y-2.5">
+    <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-5 right-4 md:right-5 z-40 print:hidden flex flex-col items-end space-y-2.5">
       <a
         href={callUrl}
         className="flex items-center justify-center h-11 w-11 rounded-full bg-[#1A1A1A] hover:bg-[#D4AF37] text-[#D4AF37] hover:text-[#111111] shadow-xl border border-[#D4AF37]/40 transition-colors"
