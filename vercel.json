@@ -9,6 +9,10 @@
       "destination": "/uploads/$1"
     },
     {
+      "source": "/google40bec1f964c72534.html",
+      "destination": "/google40bec1f964c72534.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
