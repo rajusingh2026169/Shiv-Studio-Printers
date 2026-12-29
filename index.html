@@ -48,28 +48,156 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data: LocalBusiness / PhotographyStudio -->
+    <!-- Structured Data: LocalBusiness (Photography Studio & Printing Service) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "PhotographyStudio",
-        "name": "SHIV STUDIO",
-        "alternateName": ["Shiv Studio & Printers", "Arvind Creation"],
-        "description": "Capturing Moments, Creating Memories. Professional wedding photography, cinematic videography, drone shoots, album designing, graphic designing, and custom photo frames & gifts in Khaga, Fatehpur.",
+        "@type": ["LocalBusiness", "PhotographyStudio", "Store"],
+        "@id": "https://shiv-studio.vercel.app/#localbusiness",
+        "name": "Shiv Studio & Printers",
+        "alternateName": ["SHIV STUDIO", "Arvind Creation"],
+        "description": "Photography studio and custom printing service in Khaga, Fatehpur offering photography, wedding photography, photo frames, LED photo frames, customized gifts, mug printing, T-shirt printing, wedding cards, and printing services.",
         "url": "https://shiv-studio.vercel.app/",
+        "logo": "https://shiv-studio.vercel.app/pwa-512x512.png",
+        "image": [
+          "https://shiv-studio.vercel.app/pwa-512x512.png"
+        ],
         "telephone": "+91-7905256355",
         "email": "shivsharan52796@gmail.com",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Kishanpur Road Over Bridge",
-          "addressLocality": "Khaga",
-          "addressRegion": "Fatehpur, Uttar Pradesh",
+          "addressLocality": "Khaga, Fatehpur",
+          "addressRegion": "Uttar Pradesh",
           "postalCode": "212655",
           "addressCountry": "IN"
         },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Khaga"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Fatehpur"
+          },
+          {
+            "@type": "State",
+            "name": "Uttar Pradesh"
+          }
+        ],
+        "hasMap": "https://maps.google.com/?q=Shiv+Studio+Khaga+Fatehpur+212655",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "09:00",
+            "closes": "21:00"
+          }
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+91-7905256355",
+            "contactType": "customer service",
+            "areaServed": "IN"
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+91-8765706396",
+            "contactType": "customer service",
+            "areaServed": "IN"
+          }
+        ],
         "sameAs": [
           "https://www.instagram.com/Shiv_photography_officel/"
-        ]
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Photography & Printing Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Photography",
+                "url": "https://shiv-studio.vercel.app/services"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Wedding Photography",
+                "url": "https://shiv-studio.vercel.app/services/wedding-photography"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Photo Frames",
+                "url": "https://shiv-studio.vercel.app/store"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "LED Photo Frames",
+                "url": "https://shiv-studio.vercel.app/store"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Customized Gifts",
+                "url": "https://shiv-studio.vercel.app/store"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Mug Printing",
+                "url": "https://shiv-studio.vercel.app/store"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "T-Shirt Printing",
+                "url": "https://shiv-studio.vercel.app/store"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Wedding Cards",
+                "url": "https://shiv-studio.vercel.app/wedding-cards"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Printing Services",
+                "url": "https://shiv-studio.vercel.app/services"
+              }
+            }
+          ]
+        }
       }
     </script>
   </head>
