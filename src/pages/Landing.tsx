@@ -55,7 +55,7 @@ export const Landing: React.FC = () => {
   const isInqPendingRef = useRef(false);
 
   const [settings, setSettings] = useState<any>({
-    studioName: 'SHIV STUDIO',
+    studioName: 'Shiv Studio & Printers',
     tagline: 'Capturing Moments, Creating Memories.',
     creativeBrand: 'Arvind Creation',
     instagramHandle: 'Shiv_photography_officel',
@@ -277,13 +277,17 @@ export const Landing: React.FC = () => {
   return (
     <div className="bg-[#111111] text-white selection:bg-[#D4AF37] selection:text-[#111111] overflow-x-hidden">
       <SEOHead
-        title={settings.seoTitle || 'SHIV STUDIO | Capturing Moments, Creating Memories — Khaga, Fatehpur'}
+        title={settings.seoTitle || 'Shiv Studio & Printers | Photo Studio in Khaga, Wedding Photography & Gifts'}
         description={
           settings.seoDescription ||
-          'SHIV STUDIO (Arvind Creation) — Luxury Wedding Photography, Pre-Wedding Shoots, Cinematic Videography, Drone Photography, Custom Photo Frames & Albums in Khaga, Fatehpur.'
+          'Shiv Studio & Printers in Khaga, Fatehpur: photo studio, wedding photography, photo frames, LED frames, customized gifts, wedding cards & printing services.'
         }
-        keywords={settings.seoKeywords}
+        keywords={
+          settings.seoKeywords ||
+          'Shiv Studio & Printers, Photo Studio in Khaga, Wedding Photography in Fatehpur, Photo Frames, LED Photo Frames, Customized Gifts, Mug Printing, T-Shirt Printing, Wedding Cards, Printing Services Khaga'
+        }
         canonicalPath="/"
+        ogImage="https://shiv-studio.vercel.app/pwa-512x512.png"
       />
 
       <OfferBannerDisplay position="homepage_top" className="max-w-7xl mx-auto px-4 pt-4" />
@@ -293,7 +297,7 @@ export const Landing: React.FC = () => {
         <StudioImage
           src={settings.heroImageUrl}
           fallback={STUDIO_IMAGES.heroWedding}
-          alt="SHIV STUDIO Luxury Indian Wedding Photography"
+          alt="Shiv Studio & Printers — Wedding Photography in Khaga, Fatehpur"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-50"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/75 to-transparent" />
@@ -304,7 +308,7 @@ export const Landing: React.FC = () => {
 
           <div className="max-w-3xl space-y-6">
             <p className="text-xs uppercase tracking-[0.28em] text-[#D4AF37] font-semibold">
-              {settings.studioName || 'SHIV STUDIO'} • {settings.creativeBrand || 'Arvind Creation'} • Khaga, Fatehpur
+              {settings.studioName || 'Shiv Studio & Printers'} • Khaga, Fatehpur
             </p>
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold text-white tracking-tight leading-[1.03]">
               {settings.heroTitle || 'WE CAPTURE YOUR BEST MOMENTS.'}
