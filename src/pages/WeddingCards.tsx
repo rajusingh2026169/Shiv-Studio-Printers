@@ -240,13 +240,23 @@ export const WeddingCards: React.FC = () => {
   return (
     <div className="bg-[#111111] text-white min-h-screen pb-24 font-sans">
       <SEOHead
-        title="Wedding Cards & Digital Invitations — SHIV STUDIO & Arvind Creation"
-        description="Explore luxury box invitations, royal gold-foil wedding cards, engagement & anniversary invites, and bespoke wedding invitation videos by SHIV STUDIO Khaga."
+        title="Wedding Cards & Digital Invites in Khaga | Shiv Studio & Printers"
+        description="Explore printed wedding cards, royal box invitations & digital video invites in Khaga, Fatehpur. Live pricing & proof approval at Shiv Studio & Printers."
+        canonicalPath="/wedding-cards"
+        ogImage="https://shiv-studio.vercel.app/pwa-512x512.png"
       />
 
       {/* Editorial Hero Header */}
       <section className="relative bg-gradient-to-b from-[#1A1A1A] via-[#141414] to-[#111111] border-b border-white/10 pt-14 pb-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center space-y-5">
+          <nav aria-label="Breadcrumb" className="text-xs text-neutral-400">
+            <ol className="flex flex-wrap items-center justify-center gap-1.5">
+              <li><Link to="/" className="hover:text-[#D4AF37] transition-colors">Home</Link></li>
+              <li aria-hidden="true">/</li>
+              <li className="text-[#D4AF37]" aria-current="page">Wedding Cards</li>
+            </ol>
+          </nav>
+
           <p className="text-[11px] font-mono uppercase tracking-[0.26em] text-[#D4AF37]">
             Arvind Creation &amp; SHIV STUDIO • Bespoke Invitation Atelier
           </p>
@@ -481,7 +491,7 @@ export const WeddingCards: React.FC = () => {
                         <StudioImage
                           src={primaryImage}
                           fallback={STUDIO_IMAGES.royalWeddingInvite}
-                          alt={cardTitle}
+                          alt={`${cardTitle} — ${card.category || 'Wedding Card'} by Shiv Studio & Printers, Khaga`}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </Link>
@@ -613,6 +623,29 @@ export const WeddingCards: React.FC = () => {
             })}
           </div>
         )}
+
+        <section aria-label="Related services" className="mt-14 pt-8 border-t border-white/10">
+          <h2 className="text-xs uppercase tracking-[0.22em] text-[#D4AF37] font-semibold mb-4">
+            Related Services &amp; Store
+          </h2>
+          <div className="flex flex-wrap gap-2.5 text-xs">
+            <Link to="/services/wedding-photography" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              Wedding Photography
+            </Link>
+            <Link to="/services/photo-frames" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              Photo Frames
+            </Link>
+            <Link to="/services/customized-gifts" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              Customized Gifts
+            </Link>
+            <Link to="/store" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              Frames &amp; Gifts Store
+            </Link>
+            <Link to="/services" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              All Services
+            </Link>
+          </div>
+        </section>
       </div>
 
       {/* Multi-Angle Lightbox Modal */}

@@ -10,6 +10,33 @@ import { getImageForSlugOrCategory } from '../assets/studioAssets';
 import { StudioImage } from '../components/StudioMedia';
 import { Check, ArrowLeft, CalendarDays, MessageCircle, ZoomIn } from 'lucide-react';
 
+const SERVICE_SEO_MAP: Record<string, { title: string; description: string }> = {
+  'wedding-photography': {
+    title: 'Wedding Photography in Khaga & Fatehpur | Shiv Studio & Printers',
+    description:
+      'Book candid & traditional wedding photography in Khaga, Fatehpur. Full ceremony coverage, curated galleries & custom albums by Shiv Studio & Printers.'
+  },
+  'photo-frames': {
+    title: 'Photo Frames & LED Frames in Khaga | Shiv Studio & Printers',
+    description:
+      'Custom wood, brass, acrylic & LED photo frames in Khaga, Fatehpur. Archival pigment printing in sizes from 6×8 to 24×36 inches at Shiv Studio & Printers.'
+  },
+  'customized-gifts': {
+    title: 'Customized Gifts & Printing in Khaga | Shiv Studio & Printers',
+    description:
+      'Order customized photo gifts, mug printing, T-shirt printing & personalized keepsakes in Khaga, Fatehpur with digital proofs at Shiv Studio & Printers.'
+  }
+};
+
+const RELATED_SERVICE_LINKS = [
+  { label: 'Wedding Photography', path: '/services/wedding-photography', slug: 'wedding-photography' },
+  { label: 'Photo Frames', path: '/services/photo-frames', slug: 'photo-frames' },
+  { label: 'Customized Gifts', path: '/services/customized-gifts', slug: 'customized-gifts' },
+  { label: 'Frames & Gifts Store', path: '/store', slug: 'store' },
+  { label: 'Wedding Cards', path: '/wedding-cards', slug: 'wedding-cards' },
+  { label: 'All Services', path: '/services', slug: 'services' }
+];
+
 export const ServiceDetail: React.FC<{ forcedSlug?: string }> = ({ forcedSlug }) => {
   const { slug: routeSlug } = useParams<{ slug: string }>();
   const activeSlug = forcedSlug || routeSlug || 'wedding-photography';
@@ -101,12 +128,20 @@ export const ServiceDetail: React.FC<{ forcedSlug?: string }> = ({ forcedSlug })
     `Hello SHIV STUDIO, I would like to enquire about ${title} starting at ₹${Number(startingPrice).toLocaleString('en-IN')}.`
   );
 
+  const customSeo = SERVICE_SEO_MAP[activeSlug];
+  const seoTitle = customSeo?.title || `${title} in Khaga, Fatehpur | Shiv Studio & Printers`;
+  const seoDescription =
+    customSeo?.description ||
+    `${fallbackDef.shortDescription} Book ${title} with Shiv Studio & Printers, Khaga, Fatehpur UP 212655.`;
+  const relatedLinks = RELATED_SERVICE_LINKS.filter((item) => item.slug !== activeSlug);
+
   return (
     <div className="bg-[#111111] text-white min-h-screen">
       <SEOHead
-        title={`${title} in Khaga, Fatehpur — SHIV STUDIO`}
-        description={`${fallbackDef.shortDescription} Book ${title} with SHIV STUDIO (Arvind Creation), Khaga, Fatehpur UP 212655.`}
+        title={seoTitle}
+        description={seoDescription}
         canonicalPath={`/services/${activeSlug}`}
+        ogImage="https://shiv-studio.vercel.app/pwa-512x512.png"
       />
 
       {/* Cover Banner */}
@@ -114,12 +149,22 @@ export const ServiceDetail: React.FC<{ forcedSlug?: string }> = ({ forcedSlug })
         <StudioImage
           src={coverImage}
           fallback={fallbackDef.coverImage}
-          alt={`${title} by SHIV STUDIO Khaga`}
+          alt={`${title} by Shiv Studio & Printers in Khaga, Fatehpur`}
           className="absolute inset-0 w-full h-full object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/65 to-transparent" />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 space-y-5">
+          <nav aria-label="Breadcrumb" className="text-xs text-neutral-300">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li><Link to="/" className="hover:text-[#D4AF37] transition-colors">Home</Link></li>
+              <li aria-hidden="true">/</li>
+              <li><Link to="/services" className="hover:text-[#D4AF37] transition-colors">Services</Link></li>
+              <li aria-hidden="true">/</li>
+              <li className="text-[#D4AF37]" aria-current="page">{title}</li>
+            </ol>
+          </nav>
+
           <Link
             to="/services"
             className="inline-flex items-center gap-2 text-xs text-neutral-300 hover:text-[#D4AF37] transition-colors"
@@ -222,7 +267,7 @@ export const ServiceDetail: React.FC<{ forcedSlug?: string }> = ({ forcedSlug })
                   <StudioImage
                     src={imgUrl}
                     fallback={fallbackDef.coverImage}
-                    alt={`${title} sample ${idx + 1} by SHIV STUDIO`}
+                    alt={`${title} sample ${idx + 1} by Shiv Studio & Printers, Khaga`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
@@ -309,6 +354,26 @@ export const ServiceDetail: React.FC<{ forcedSlug?: string }> = ({ forcedSlug })
         </section>
       )}
 
+      {/* Related Services */}
+      <section aria-label="Related services" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <div className="pt-8 border-t border-white/10">
+          <h2 className="text-xs uppercase tracking-[0.22em] text-[#D4AF37] font-semibold mb-4">
+            Related Services &amp; Collections
+          </h2>
+          <div className="flex flex-wrap gap-2.5 text-xs">
+            {relatedLinks.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Bottom CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="bg-[#1A1A1A] border border-[#D4AF37]/30 rounded-2xl p-8 sm:p-12 text-center space-y-4">
@@ -345,7 +410,7 @@ export const ServiceDetail: React.FC<{ forcedSlug?: string }> = ({ forcedSlug })
           <StudioImage
             src={lightboxImage}
             fallback={fallbackDef.coverImage}
-            alt="Enlarged portfolio preview"
+            alt={`${title} full preview by Shiv Studio & Printers`}
             className="max-w-full max-h-[90vh] object-contain rounded-xl border border-white/15"
           />
         </div>

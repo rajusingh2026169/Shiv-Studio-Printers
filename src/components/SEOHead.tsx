@@ -18,11 +18,19 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   ogImage
 }) => {
   useEffect(() => {
-    const fullTitle = title.includes('SHIV STUDIO') ? title : `${title} | SHIV STUDIO`;
+    const fullTitle = title.toLowerCase().includes('shiv studio')
+      ? title
+      : `${title} | Shiv Studio & Printers`;
     document.title = fullTitle;
 
     const updateMeta = (selector: string, attrName: string, attrValue: string, content: string) => {
-      let el = document.querySelector(selector) as HTMLMetaElement | null;
+      const existing = document.querySelectorAll(selector);
+      let el = existing[0] as HTMLMetaElement | undefined;
+      if (existing.length > 1) {
+        existing.forEach((node, idx) => {
+          if (idx > 0) node.remove();
+        });
+      }
       if (!el) {
         el = document.createElement('meta');
         el.setAttribute(attrName, attrValue);
@@ -46,9 +54,16 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
     if (ogImage) {
       updateMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
+      updateMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
     }
 
-    let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    const existingCanonicals = document.querySelectorAll('link[rel="canonical"]');
+    let canonicalEl = existingCanonicals[0] as HTMLLinkElement | undefined;
+    if (existingCanonicals.length > 1) {
+      existingCanonicals.forEach((node, idx) => {
+        if (idx > 0) node.remove();
+      });
+    }
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
       canonicalEl.setAttribute('rel', 'canonical');

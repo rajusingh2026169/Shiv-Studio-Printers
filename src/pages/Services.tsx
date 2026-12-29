@@ -107,12 +107,21 @@ export const Services: React.FC = () => {
   return (
     <div className="bg-[#111111] min-h-screen text-white py-16 px-4 sm:px-6 lg:px-8">
       <SEOHead
-        title="Photography & Creative Services — SHIV STUDIO Khaga"
-        description="Explore wedding photography, pre-wedding, birthday, engagement, maternity, baby, event, cinematic videography, drone photography, album design, graphic design, video editing & custom frames."
+        title="Photography & Printing Services in Khaga | Shiv Studio & Printers"
+        description="Explore wedding photography, pre-wedding shoots, drone & cinematic video, album design, photo frames, customized gifts & printing in Khaga, Fatehpur."
         canonicalPath="/services"
+        ogImage="https://shiv-studio.vercel.app/pwa-512x512.png"
       />
 
       <div className="max-w-7xl mx-auto space-y-12">
+        <nav aria-label="Breadcrumb" className="text-xs text-neutral-400">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li><Link to="/" className="hover:text-[#D4AF37] transition-colors">Home</Link></li>
+            <li aria-hidden="true">/</li>
+            <li className="text-[#D4AF37]" aria-current="page">Services</li>
+          </ol>
+        </nav>
+
         <OfferBannerDisplay position="photography_services" />
 
         <div className="text-center max-w-3xl mx-auto space-y-4">
@@ -172,7 +181,7 @@ export const Services: React.FC = () => {
                       <StudioImage
                         src={service.image || service.coverImage}
                         fallback={getImageForSlugOrCategory(service.title)}
-                        alt={service.title}
+                        alt={`${service.title} by Shiv Studio & Printers in Khaga, Fatehpur`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />
@@ -237,6 +246,29 @@ export const Services: React.FC = () => {
             })}
           </div>
         )}
+
+        <section aria-label="Explore related pages" className="pt-8 border-t border-white/10">
+          <h2 className="text-xs uppercase tracking-[0.22em] text-[#D4AF37] font-semibold mb-4">
+            Explore Popular Services &amp; Store
+          </h2>
+          <div className="flex flex-wrap gap-2.5 text-xs">
+            <Link to="/services/wedding-photography" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              Wedding Photography
+            </Link>
+            <Link to="/services/photo-frames" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              Photo Frames
+            </Link>
+            <Link to="/services/customized-gifts" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              Customized Gifts
+            </Link>
+            <Link to="/store" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              Frames &amp; Gifts Store
+            </Link>
+            <Link to="/wedding-cards" className="px-4 py-2 rounded-lg bg-[#1A1A1A] border border-white/10 hover:border-[#D4AF37]/50 text-neutral-200 hover:text-[#D4AF37] transition-colors">
+              Wedding Cards
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );
