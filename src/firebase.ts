@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore, doc, writeBatch, collection, getDocs, limit, query, getDocFromServer } from 'firebase/firestore';
+import { initializeFirestore, getFirestore, doc, writeBatch, collection, getDocs, limit, query, getDocFromServer } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 import firebaseConfig from '../firebase-applet-config.json';
 import { STUDIO_IMAGES } from './assets/studioAssets';
@@ -59,10 +59,21 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db =
-  (firebaseConfig as any).firestoreDatabaseId && (firebaseConfig as any).firestoreDatabaseId !== '(default)'
-    ? getFirestore(app, (firebaseConfig as any).firestoreDatabaseId)
-    : getFirestore(app);
+const databaseId = (firebaseConfig as any).firestoreDatabaseId || '(default)';
+function createFirestoreInstance() {
+  try {
+    return initializeFirestore(
+      app,
+      {
+        experimentalAutoDetectLongPolling: true,
+      },
+      databaseId
+    );
+  } catch {
+    return getFirestore(app, databaseId);
+  }
+}
+export const db = createFirestoreInstance();
 
 export const storage = getStorage(app);
 storage.maxUploadRetryTime = 30000;
