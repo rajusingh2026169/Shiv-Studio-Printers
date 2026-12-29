@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
               src={settings.logoUrl}
               fallback={STUDIO_IMAGES.logo}
               alt={settings.studioName || 'SHIV STUDIO'}
-              className="h-10 w-10 object-cover rounded-full border border-[#D4AF37]/40"
+              className="h-11 w-11 object-contain rounded-full shrink-0"
             />
             <div>
               <span className="font-display font-bold text-xl text-white tracking-wider uppercase block">

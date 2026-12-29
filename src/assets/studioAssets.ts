@@ -1,4 +1,3 @@
-import logoImg from './images/shiv_studio_logo_1784453716682.jpg';
 import heroWeddingImg from './images/hero_wedding_cinematic_1795227823650.jpg';
 import preWeddingImg from './images/prewedding_golden_hour_1795227823599.jpg';
 import maternityBabyImg from './images/maternity_baby_studio_1795227823223.jpg';
@@ -10,6 +9,8 @@ import birthdayEventImg from './images/birthday_celebration_event_1795227839433.
 import royalWeddingInviteImg from './images/royal_wedding_invitation_1795251570928.jpg';
 import luxuryBoxInviteImg from './images/luxury_box_invitation_1795251570682.jpg';
 import digitalWeddingCardImg from './images/digital_wedding_card_1795251571194.jpg';
+
+const logoImg = '/assets/aistudio/Shiv_Studio___Printers_Gold_Emblem_2cced0a4.png';
 
 export const STUDIO_IMAGES = {
   logo: logoImg,

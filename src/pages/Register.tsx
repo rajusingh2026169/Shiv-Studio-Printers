@@ -62,7 +62,7 @@ export const Register: React.FC = () => {
             <img
               src={STUDIO_IMAGES.logo}
               alt="SHIV STUDIO Logo"
-              className="h-12 w-12 rounded-full object-cover border border-[#D4AF37]/40"
+              className="h-14 w-14 rounded-full object-contain"
             />
           </Link>
           <h1 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">

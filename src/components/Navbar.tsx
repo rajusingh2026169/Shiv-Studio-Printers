@@ -218,7 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
               src={settings.logoUrl}
               fallback={STUDIO_IMAGES.logo}
               alt="SHIV STUDIO & PRINTERS"
-              className="h-7 w-7 object-cover rounded-full border border-[#D4AF37]/50 shrink-0"
+              className="h-8 w-8 object-contain rounded-full shrink-0"
             />
             <span className="font-display font-bold text-[13px] min-[390px]:text-[15px] tracking-wider text-white uppercase leading-none truncate">
               SHIV STUDIO &amp; PRINTERS
@@ -255,7 +255,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
               src={settings.logoUrl}
               fallback={STUDIO_IMAGES.logo}
               alt={settings.studioName || 'SHIV STUDIO'}
-              className="h-9 w-9 object-cover rounded-full border border-[#D4AF37]/50 shrink-0"
+              className="h-10 w-10 object-contain rounded-full shrink-0"
             />
             <div className="leading-none min-w-0">
               <span className="font-display font-bold text-xl tracking-wider text-white uppercase whitespace-nowrap block truncate">
@@ -468,7 +468,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
                 src={settings.logoUrl}
                 fallback={STUDIO_IMAGES.logo}
                 alt={settings.studioName || 'SHIV STUDIO'}
-                className="h-8 w-8 sm:h-9 sm:w-9 object-cover rounded-full border border-[#D4AF37]/50 shrink-0"
+                className="h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-full shrink-0"
               />
               <div className="leading-none min-w-0">
                 <span className="font-display font-bold text-base sm:text-xl tracking-wider text-white uppercase whitespace-nowrap block truncate">
@@ -697,7 +697,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
                 src={settings.logoUrl}
                 fallback={STUDIO_IMAGES.logo}
                 alt="SHIV STUDIO & PRINTERS"
-                className="h-9 w-9 object-cover rounded-full border border-[#D4AF37]/50 shrink-0"
+                className="h-10 w-10 object-contain rounded-full shrink-0"
               />
               <div className="min-w-0 leading-tight">
                 <span className="font-display font-bold text-sm tracking-wider text-white uppercase block truncate">
